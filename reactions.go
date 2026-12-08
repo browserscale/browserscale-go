@@ -104,7 +104,7 @@ type ReactionOpts struct {
 //	cmp := browserscale.FrameURL("*consent.example.com/*")
 //	id, err := page.AddReaction(ctx, browserscale.CSS("button.accept").In(cmp))
 func (p *Page) AddReaction(ctx context.Context, match *Locator) (string, error) {
-	return addReaction(ctx, p.client, p.sessionId, p.apiKey, p.id, match, ReactionOpts{})
+	return addReaction(ctx, p.client, p.sessionId, p.sessionToken, p.id, match, ReactionOpts{})
 }
 
 // AddReactionWith is the customizable variant of [Page.AddReaction].
@@ -120,7 +120,7 @@ func (p *Page) AddReaction(ctx context.Context, match *Locator) (string, error) 
 //	    browserscale.ReactionOpts{On: browserscale.CSS(".modal-close")},
 //	)
 func (p *Page) AddReactionWith(ctx context.Context, match *Locator, opts ReactionOpts) (string, error) {
-	return addReaction(ctx, p.client, p.sessionId, p.apiKey, p.id, match, opts)
+	return addReaction(ctx, p.client, p.sessionId, p.sessionToken, p.id, match, opts)
 }
 
 // AddReaction registers a one-shot reaction for every page of the browser:
@@ -155,7 +155,7 @@ func (p *Page) AddReactionWith(ctx context.Context, match *Locator, opts Reactio
 //	}
 //	_ = id
 func (c *CloudBrowser) AddReaction(ctx context.Context, match *Locator) (string, error) {
-	return addReaction(ctx, c.client, c.sessionId, c.apiKey, "", match, ReactionOpts{})
+	return addReaction(ctx, c.client, c.sessionId, c.sessionToken, "", match, ReactionOpts{})
 }
 
 // AddReactionWith is the customizable variant of [CloudBrowser.AddReaction].
@@ -171,11 +171,11 @@ func (c *CloudBrowser) AddReaction(ctx context.Context, match *Locator) (string,
 //	    browserscale.ReactionOpts{On: browserscale.CSS(".modal-close")},
 //	)
 func (c *CloudBrowser) AddReactionWith(ctx context.Context, match *Locator, opts ReactionOpts) (string, error) {
-	return addReaction(ctx, c.client, c.sessionId, c.apiKey, "", match, opts)
+	return addReaction(ctx, c.client, c.sessionId, c.sessionToken, "", match, opts)
 }
 
 // addReaction registers a reaction on pageID, or on every page if it is "".
-func addReaction(ctx context.Context, client generated.BrowserClient, sessionID, apiKey, pageID string, match *Locator, o ReactionOpts) (string, error) {
+func addReaction(ctx context.Context, client generated.BrowserClient, sessionID, sessionToken, pageID string, match *Locator, o ReactionOpts) (string, error) {
 	if err := validateReactionMatch("AddReaction", match); err != nil {
 		return "", err
 	}
@@ -183,7 +183,7 @@ func addReaction(ctx context.Context, client generated.BrowserClient, sessionID,
 	req := &generated.AddReactionRequest{
 		SessionId:         sessionID,
 		PageId:            pageID,
-		ApiKey:            apiKey,
+		SessionToken:      sessionToken,
 		MatchSelector:     strPtr(match.selector),
 		MatchJsExpression: strPtr(match.jsExpression),
 		In:                match.chain(),
@@ -227,7 +227,7 @@ func addReaction(ctx context.Context, client generated.BrowserClient, sessionID,
 //
 //	removed, err := page.RemoveReaction(ctx, id)
 func (p *Page) RemoveReaction(ctx context.Context, reactionID string) (bool, error) {
-	return removeReaction(ctx, p.client, p.sessionId, p.apiKey, reactionID)
+	return removeReaction(ctx, p.client, p.sessionId, p.sessionToken, reactionID)
 }
 
 // RemoveReaction removes a reaction by id, wherever it is pending: a
@@ -246,14 +246,14 @@ func (p *Page) RemoveReaction(ctx context.Context, reactionID string) (bool, err
 //
 //	removed, err := browser.RemoveReaction(ctx, id)
 func (c *CloudBrowser) RemoveReaction(ctx context.Context, reactionID string) (bool, error) {
-	return removeReaction(ctx, c.client, c.sessionId, c.apiKey, reactionID)
+	return removeReaction(ctx, c.client, c.sessionId, c.sessionToken, reactionID)
 }
 
-func removeReaction(ctx context.Context, client generated.BrowserClient, sessionID, apiKey, reactionID string) (bool, error) {
+func removeReaction(ctx context.Context, client generated.BrowserClient, sessionID, sessionToken, reactionID string) (bool, error) {
 	resp, err := client.RemoveReaction(ctx, &generated.RemoveReactionRequest{
-		SessionId:  sessionID,
-		ApiKey:     apiKey,
-		ReactionId: reactionID,
+		SessionId:    sessionID,
+		SessionToken: sessionToken,
+		ReactionId:   reactionID,
 	})
 	if err != nil {
 		return false, err
@@ -282,7 +282,7 @@ func removeReaction(ctx context.Context, client generated.BrowserClient, session
 //	    log.Printf("reaction %s watching %s%s", r.ReactionID, r.MatchSelector, r.MatchJsExpression)
 //	}
 func (p *Page) ListReactions(ctx context.Context) ([]ReactionInfo, error) {
-	return listReactions(ctx, p.client, p.sessionId, p.apiKey, p.id)
+	return listReactions(ctx, p.client, p.sessionId, p.sessionToken, p.id)
 }
 
 // ListReactions returns the reactions registered with
@@ -302,16 +302,16 @@ func (p *Page) ListReactions(ctx context.Context) ([]ReactionInfo, error) {
 //	    log.Printf("browser-wide reaction %s", r.ReactionID)
 //	}
 func (c *CloudBrowser) ListReactions(ctx context.Context) ([]ReactionInfo, error) {
-	return listReactions(ctx, c.client, c.sessionId, c.apiKey, "")
+	return listReactions(ctx, c.client, c.sessionId, c.sessionToken, "")
 }
 
 // listReactions lists pageID's pending reactions, or the browser-wide ones if
 // it is "".
-func listReactions(ctx context.Context, client generated.BrowserClient, sessionID, apiKey, pageID string) ([]ReactionInfo, error) {
+func listReactions(ctx context.Context, client generated.BrowserClient, sessionID, sessionToken, pageID string) ([]ReactionInfo, error) {
 	resp, err := client.ListReactions(ctx, &generated.ListReactionsRequest{
-		SessionId: sessionID,
-		PageId:    pageID,
-		ApiKey:    apiKey,
+		SessionId:    sessionID,
+		PageId:       pageID,
+		SessionToken: sessionToken,
 	})
 	if err != nil {
 		return nil, err

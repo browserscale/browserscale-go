@@ -77,7 +77,7 @@ func (l *Locator) firstRef() *Locator {
 // back to the page's own URL. Best effort: "" when the page cannot be read.
 func (p *Page) currentURL(ctx context.Context, ref *Locator) string {
 	resp, err := p.client.GetPages(ctx, &generated.GetPagesRequest{
-		SessionId: p.sessionId, ApiKey: p.apiKey,
+		SessionId: p.sessionId, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return ""

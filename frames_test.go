@@ -117,7 +117,7 @@ const docA = "0123456789ABCDEF0123456789ABCDEF"
 
 func newFakePage() (*Page, *fakeBrowser) {
 	fb := &fakeBrowser{}
-	b := &CloudBrowser{client: fb, sessionId: "s", apiKey: "k"}
+	b := &CloudBrowser{client: fb, sessionId: "s", sessionToken: "k"}
 	return b.GetPage("p1"), fb
 }
 

@@ -57,7 +57,7 @@ type AuthSession struct {
 //	// persist auth, then later SetAuthSession on a fresh rent
 func (c *CloudBrowser) GetAuthSession(ctx context.Context) (*AuthSession, error) {
 	resp, err := c.client.GetAuthSession(ctx, &generated.GetAuthSessionRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -86,7 +86,7 @@ func (c *CloudBrowser) GetAuthSession(ctx context.Context) (*AuthSession, error)
 //	_ = page.Navigate(ctx, "https://mail.google.com")
 func (c *CloudBrowser) SetAuthSession(ctx context.Context, session AuthSession) error {
 	resp, err := c.client.SetAuthSession(ctx, &generated.SetAuthSessionRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Session: authSessionToProto(&session),
 	})
 	if err != nil {

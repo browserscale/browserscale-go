@@ -24,11 +24,11 @@ import (
 // Get one from [CloudBrowser.CreatePage], [CloudBrowser.FocusedPage],
 // [CloudBrowser.Pages] or [CloudBrowser.GetPage].
 type Page struct {
-	browser   *CloudBrowser
-	client    generated.BrowserClient
-	sessionId string
-	apiKey    string
-	id        string
+	browser      *CloudBrowser
+	client       generated.BrowserClient
+	sessionId    string
+	sessionToken string
+	id           string
 }
 
 // Id is the page's id, stable for the life of the page.
@@ -47,7 +47,7 @@ func (p *Page) Browser() *CloudBrowser { return p.browser }
 //	page := browser.GetPage(savedPageId)
 //	_, err := page.Navigate(ctx, "https://example.com", 0)
 func (c *CloudBrowser) GetPage(pageId string) *Page {
-	return &Page{browser: c, client: c.client, sessionId: c.sessionId, apiKey: c.apiKey, id: pageId}
+	return &Page{browser: c, client: c.client, sessionId: c.sessionId, sessionToken: c.sessionToken, id: pageId}
 }
 
 // CreatePage opens a page the way opening a new tab does: an about:blank tab
@@ -68,7 +68,7 @@ func (c *CloudBrowser) GetPage(pageId string) *Page {
 //	_, err = page.Navigate(ctx, "https://example.com", 0)
 func (c *CloudBrowser) CreatePage(ctx context.Context) (*Page, error) {
 	resp, err := c.client.CreatePage(ctx, &generated.CreatePageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -99,7 +99,7 @@ func (c *CloudBrowser) CreatePage(ctx context.Context) (*Page, error) {
 //	_, err = page.Navigate(ctx, "https://example.com", 0)
 func (c *CloudBrowser) FocusedPage(ctx context.Context) (*Page, error) {
 	resp, err := c.client.GetFocusedPage(ctx, &generated.GetFocusedPageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -120,7 +120,7 @@ func (c *CloudBrowser) FocusedPage(ctx context.Context) (*Page, error) {
 //	}
 func (p *Page) Focus(ctx context.Context) error {
 	resp, err := p.client.FocusPage(ctx, &generated.FocusPageRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return err
@@ -150,7 +150,7 @@ func (p *Page) Focus(ctx context.Context) error {
 //	}
 func (p *Page) Close(ctx context.Context) (*Page, error) {
 	resp, err := p.client.ClosePage(ctx, &generated.ClosePageRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return nil, err

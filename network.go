@@ -88,7 +88,7 @@ type RequestPattern struct {
 //	})
 func (c *CloudBrowser) SetBlockList(ctx context.Context, patterns []string) error {
 	resp, err := c.client.SetBlockList(ctx, &generated.SetBlockListRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Patterns: patterns,
 	})
 	if err != nil {
@@ -117,7 +117,7 @@ func (c *CloudBrowser) SetBlockList(ctx context.Context, patterns []string) erro
 //	_ = browser.SetStaticPaths(ctx, "snap-2026-05", []string{"*.example.com/*"})
 func (c *CloudBrowser) SetStaticPaths(ctx context.Context, blobName string, patterns []string) error {
 	resp, err := c.client.SetStaticPaths(ctx, &generated.SetStaticPathsRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		BlobName: blobName,
 		Patterns: patterns,
 	})
@@ -166,7 +166,7 @@ func (c *CloudBrowser) WaitForAnyRequest(ctx context.Context, timeoutMs float64,
 	}
 	urls, aborts := splitRequestPatterns(patterns)
 	resp, err := c.client.WaitForAnyRequest(ctx, &generated.WaitForAnyRequestRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Patterns:   urls,
 		AbortFlags: aborts,
 		Timeout:    floatPtrIfNonZero(timeoutMs),
@@ -209,7 +209,7 @@ func (c *CloudBrowser) WaitForAnyResponse(ctx context.Context, timeoutMs float64
 	}
 	urls, aborts := splitRequestPatterns(patterns)
 	resp, err := c.client.WaitForAnyResponse(ctx, &generated.WaitForAnyResponseRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Patterns:   urls,
 		AbortFlags: aborts,
 		Timeout:    floatPtrIfNonZero(timeoutMs),
@@ -287,7 +287,7 @@ func (c *CloudBrowser) ModifyRequest(ctx context.Context, urlPattern, body strin
 		}
 	}
 	req := &generated.ModifyRequestRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		UrlPattern:    urlPattern,
 		Modifications: headerModsToProto(mods),
 		Timeout:       floatPtrIfNonZero(timeoutMs),
@@ -437,7 +437,7 @@ func (c *CloudBrowser) CaptureNetwork(ctx context.Context, opts NetworkCaptureOp
 // StartNetworkCapture arms a capture without subscribing to it.
 //
 // Use it when the reader lives somewhere else — another process, or a later
-// [ConnectSession] against the same session. Most callers want
+// [Client.Connect] to the same session. Most callers want
 // [CloudBrowser.CaptureNetwork] instead, which arms and subscribes together.
 // Calling this again replaces the running capture.
 //
@@ -448,7 +448,7 @@ func (c *CloudBrowser) CaptureNetwork(ctx context.Context, opts NetworkCaptureOp
 // no error codes to branch on.
 func (c *CloudBrowser) StartNetworkCapture(ctx context.Context, opts NetworkCaptureOptions) error {
 	resp, err := c.client.StartNetworkCapture(ctx, &generated.StartNetworkCaptureRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Patterns:     opts.Patterns,
 		Bodies:       string(opts.Bodies),
 		BodyPatterns: opts.BodyPatterns,
@@ -468,7 +468,7 @@ func (c *CloudBrowser) StartNetworkCapture(ctx context.Context, opts NetworkCapt
 // no error codes to branch on.
 func (c *CloudBrowser) StopNetworkCapture(ctx context.Context) (bool, error) {
 	resp, err := c.client.StopNetworkCapture(ctx, &generated.StopNetworkCaptureRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return false, err
@@ -503,7 +503,7 @@ func (c *CloudBrowser) StreamNetworkExchanges(ctx context.Context, onExchange Ne
 	}
 	streamCtx, cancel := context.WithCancel(ctx)
 	stream, err := c.client.StreamNetworkExchanges(streamCtx, &generated.StreamNetworkExchangesRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		cancel()
@@ -616,7 +616,7 @@ func (c *CloudBrowser) ReadNetworkBodyRange(ctx context.Context, bodyId string, 
 		return nil, errors.New("browserscale.ReadNetworkBody: bodyId must not be empty")
 	}
 	req := &generated.GetNetworkBodyRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		BodyId: bodyId,
 	}
 	if offset > 0 {

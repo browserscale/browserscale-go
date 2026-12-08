@@ -49,7 +49,7 @@ type StorageOriginEntry struct {
 //	}
 func (c *CloudBrowser) GetStorage(ctx context.Context, origin string) ([]StorageOriginEntry, error) {
 	resp, err := c.client.GetStorage(ctx, &generated.GetStorageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Origin: strPtr(origin),
 	})
 	if err != nil {
@@ -88,7 +88,7 @@ func (c *CloudBrowser) GetStorage(ctx context.Context, origin string) ([]Storage
 //	})
 func (c *CloudBrowser) SetStorage(ctx context.Context, storage []StorageOriginEntry) error {
 	resp, err := c.client.SetStorage(ctx, &generated.SetStorageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Storage: storageToProto(storage),
 	})
 	if err != nil {
@@ -115,7 +115,7 @@ func (c *CloudBrowser) SetStorage(ctx context.Context, storage []StorageOriginEn
 //	_ = browser.ClearStorage(ctx, "")
 func (c *CloudBrowser) ClearStorage(ctx context.Context, origin string) error {
 	resp, err := c.client.ClearStorage(ctx, &generated.ClearStorageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Origin: strPtr(origin),
 	})
 	if err != nil {

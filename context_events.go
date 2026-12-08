@@ -219,7 +219,7 @@ func (c *CloudBrowser) ContextEvents(ctx context.Context, onEvent ContextEventHa
 	}
 	streamCtx, cancel := context.WithCancel(ctx)
 	stream, err := c.client.StreamContextEvents(streamCtx, &generated.StreamContextEventsRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		cancel()

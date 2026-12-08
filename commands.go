@@ -32,7 +32,7 @@ import (
 //	_ = browser.SetProxy(ctx, "proxy.example.com", 1080, "user", "pass",
 //	    browserscale.ProxyWithScheme(browserscale.ProxySOCKS5))
 func (c *CloudBrowser) SetProxy(ctx context.Context, proxyHost string, proxyPort int32, proxyUsername, proxyPassword string, opts ...ProxyOption) error {
-	req := &generated.SetProxyRequest{SessionId: c.sessionId, ApiKey: c.apiKey}
+	req := &generated.SetProxyRequest{SessionId: c.sessionId, SessionToken: c.sessionToken}
 	if proxyHost != "" {
 		req.ProxyHost = &proxyHost
 		p := proxyPort
@@ -74,14 +74,14 @@ type proxyOptions struct {
 	masque string
 }
 
-// ProxyWithScheme sets the proxy's protocol, as
-// [BrowserConfig.WithProxyScheme] does for a rental.
+// ProxyWithScheme sets the proxy's protocol, as [Proxy.Scheme] does for a
+// rental.
 func ProxyWithScheme(scheme ProxyScheme) ProxyOption {
 	return func(o *proxyOptions) { o.scheme = scheme }
 }
 
 // ProxyWithMasque carries HTTP/3 through a MASQUE proxy ("host:port") with
-// the proxy's credentials, as [BrowserConfig.WithMasque] does for a rental.
+// the proxy's credentials, as [Proxy.Masque] does for a rental.
 func ProxyWithMasque(hostPort string) ProxyOption {
 	return func(o *proxyOptions) { o.masque = hostPort }
 }
@@ -112,7 +112,7 @@ func ProxyWithMasque(hostPort string) ProxyOption {
 //	}
 func (c *CloudBrowser) Pages(ctx context.Context) ([]*PageInfo, error) {
 	resp, err := c.client.GetPages(ctx, &generated.GetPagesRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -147,7 +147,7 @@ func (c *CloudBrowser) Pages(ctx context.Context) ([]*PageInfo, error) {
 //	fmt.Printf("navigation cost %.2fs of CPU\n", after.CpuTime-before.CpuTime)
 func (c *CloudBrowser) GetUsage(ctx context.Context) (*SessionUsage, error) {
 	resp, err := c.client.GetUsage(ctx, &generated.GetUsageRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -194,7 +194,7 @@ func (c *CloudBrowser) GetUsage(ctx context.Context) (*SessionUsage, error) {
 //	}
 func (p *Page) Navigate(ctx context.Context, url string, timeoutMs float64) (*NavigateResult, error) {
 	resp, err := p.client.Navigate(ctx, &generated.NavigateRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Url:     url,
 		Timeout: floatPtrIfNonZero(timeoutMs),
 	})
@@ -233,7 +233,7 @@ func (p *Page) Navigate(ctx context.Context, url string, timeoutMs float64) (*Na
 //	_, _ = page.Wait(ctx, browserscale.CSS("h1"))
 func (p *Page) LoadHTML(ctx context.Context, url, html string, headers []Header, statusCode int32) error {
 	req := &generated.LoadHTMLRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Url:     url,
 		Html:    html,
 		Headers: headersToProto(headers),
@@ -442,7 +442,7 @@ func checkEvaluateContainer(method string, container *Locator) error {
 
 func (p *Page) evaluate(ctx context.Context, container *Locator, expression string, opts EvaluateOpts) (*EvaluateResult, error) {
 	resp, err := p.client.Evaluate(ctx, &generated.EvaluateRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Expression: expression,
 		In:         container.chainWithSelf(),
 		Timeout:    floatPtrIfNonZero(opts.TimeoutMs),
@@ -500,7 +500,7 @@ func (p *Page) evaluate(ctx context.Context, container *Locator, expression stri
 //	})
 func (p *Page) Frames(ctx context.Context) (*FrameInfo, error) {
 	resp, err := p.client.GetPages(ctx, &generated.GetPagesRequest{
-		SessionId: p.sessionId, ApiKey: p.apiKey,
+		SessionId: p.sessionId, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -584,7 +584,7 @@ func (p *Page) Frames(ctx context.Context) (*FrameInfo, error) {
 //	fmt.Println(tree)
 func (p *Page) GetDOM(ctx context.Context, frameId string, depth int32) (string, error) {
 	resp, err := p.client.GetDOM(ctx, &generated.GetDOMRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		FrameId: strPtr(frameId),
 		Depth:   intPtr(depth),
 	})
@@ -673,7 +673,7 @@ func (p *Page) GetObservationWith(ctx context.Context, opts ObservationOpts) (st
 
 func (p *Page) getObservation(ctx context.Context, o ObservationOpts) (string, error) {
 	req := &generated.GetObservationRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		MaxElementsPerFrame: intPtr(o.MaxElementsPerFrame),
 		MaxTextLength:       intPtr(o.MaxTextLength),
 		MaxTotalTokens:      intPtr(o.MaxTotalTokens),
@@ -748,7 +748,7 @@ func (p *Page) getObservation(ctx context.Context, o ObservationOpts) (string, e
 //	os.WriteFile("page.png", img, 0o644)
 func (p *Page) Screenshot(ctx context.Context, format string, quality int32) (*ScreenshotResult, error) {
 	resp, err := p.client.Screenshot(ctx, &generated.ScreenshotRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Format:  strPtr(format),
 		Quality: intPtr(quality),
 	})

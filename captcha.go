@@ -57,7 +57,7 @@ import (
 //	}
 func (p *Page) SolveCaptcha(ctx context.Context, timeoutMs, retryAmount int32) (string, error) {
 	resp, err := p.client.SolveCaptcha(ctx, &generated.SolveCaptchaRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		TimeoutMs:     timeoutMs,
 		RetryAmount:   retryAmount,
 		ReportFailure: true,
@@ -162,7 +162,7 @@ func (c *CloudBrowser) EnableCaptchaAutoSolve(ctx context.Context, opts CaptchaA
 	if opts.SolveTimeoutMs < 0 || opts.RetryAmount < 0 || opts.MaxSolvesPerMinute < 0 {
 		return fmt.Errorf("browserscale.EnableCaptchaAutoSolve: SolveTimeoutMs, RetryAmount and MaxSolvesPerMinute must not be negative")
 	}
-	req := &generated.EnableCaptchaAutoSolveRequest{SessionId: c.sessionId, ApiKey: c.apiKey}
+	req := &generated.EnableCaptchaAutoSolveRequest{SessionId: c.sessionId, SessionToken: c.sessionToken}
 	if opts.SolveTimeoutMs > 0 {
 		req.SolveTimeoutMs = &opts.SolveTimeoutMs
 	}
@@ -200,7 +200,7 @@ func (c *CloudBrowser) EnableCaptchaAutoSolve(ctx context.Context, opts CaptchaA
 //	}
 func (c *CloudBrowser) DisableCaptchaAutoSolve(ctx context.Context) (bool, error) {
 	resp, err := c.client.DisableCaptchaAutoSolve(ctx, &generated.DisableCaptchaAutoSolveRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return false, err

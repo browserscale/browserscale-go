@@ -154,7 +154,7 @@ func (p *Page) runSelect(ctx context.Context, target *Locator, o SelectOpts, wit
 	req := &generated.SelectOptionRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),

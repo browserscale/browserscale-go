@@ -104,7 +104,7 @@ func (p *Page) drag(ctx context.Context, target *Locator, ox, oy, ax, ay *float6
 	resp, err := p.client.Drag(ctx, &generated.DragRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),

@@ -53,7 +53,7 @@ type CookieParam struct {
 //	}
 func (c *CloudBrowser) GetCookies(ctx context.Context) ([]CookieParam, error) {
 	resp, err := c.client.GetCookies(ctx, &generated.GetCookiesRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -94,7 +94,7 @@ func (c *CloudBrowser) GetCookies(ctx context.Context) ([]CookieParam, error) {
 //	})
 func (c *CloudBrowser) SetCookies(ctx context.Context, cookies []CookieParam) error {
 	resp, err := c.client.SetCookies(ctx, &generated.SetCookiesRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		Cookies: cookiesToProto(cookies),
 	})
 	if err != nil {
@@ -114,7 +114,7 @@ func (c *CloudBrowser) SetCookies(ctx context.Context, cookies []CookieParam) er
 //	_ = browser.ClearCookies(ctx)
 func (c *CloudBrowser) ClearCookies(ctx context.Context) error {
 	resp, err := c.client.ClearCookies(ctx, &generated.ClearCookiesRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return err

@@ -631,7 +631,7 @@ func (x *PageInfo) GetOpenerFrameId() string {
 type CreatePageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -673,9 +673,9 @@ func (x *CreatePageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *CreatePageRequest) GetApiKey() string {
+func (x *CreatePageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -747,7 +747,7 @@ func (x *CreatePageResponse) GetError() *CommandError {
 type GetFocusedPageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -789,9 +789,9 @@ func (x *GetFocusedPageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetFocusedPageRequest) GetApiKey() string {
+func (x *GetFocusedPageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -843,7 +843,7 @@ func (x *GetFocusedPageResponse) GetPageId() string {
 type FocusPageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -886,9 +886,9 @@ func (x *FocusPageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *FocusPageRequest) GetApiKey() string {
+func (x *FocusPageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -903,7 +903,7 @@ func (x *FocusPageRequest) GetPageId() string {
 type ClosePageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -946,9 +946,9 @@ func (x *ClosePageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ClosePageRequest) GetApiKey() string {
+func (x *ClosePageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -1027,7 +1027,7 @@ func (x *ClosePageResponse) GetError() *CommandError {
 type StreamContextEventsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1069,9 +1069,9 @@ func (x *StreamContextEventsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StreamContextEventsRequest) GetApiKey() string {
+func (x *StreamContextEventsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -3709,9 +3709,9 @@ func (x *ReactionInfo) GetAllPages() bool {
 }
 
 type AddReactionRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// The page the reaction belongs to. Empty: it belongs to the session's
 	// browser and is armed on every page, the open ones and those opened later,
 	// firing once on each.
@@ -3778,9 +3778,9 @@ func (x *AddReactionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *AddReactionRequest) GetApiKey() string {
+func (x *AddReactionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -3920,9 +3920,9 @@ func (x *AddReactionResponse) GetError() *CommandError {
 }
 
 type RemoveReactionRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Id returned by AddReaction.
 	ReactionId    string `protobuf:"bytes,3,opt,name=reaction_id,json=reactionId,proto3" json:"reaction_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -3966,9 +3966,9 @@ func (x *RemoveReactionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *RemoveReactionRequest) GetApiKey() string {
+func (x *RemoveReactionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -4045,9 +4045,9 @@ func (x *RemoveReactionResponse) GetError() *CommandError {
 }
 
 type ListReactionsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// The page to list: its own reactions and those for every page that have
 	// not fired there yet. Empty: the reactions registered for every page.
 	PageId        string `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
@@ -4092,9 +4092,9 @@ func (x *ListReactionsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ListReactionsRequest) GetApiKey() string {
+func (x *ListReactionsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5164,9 +5164,9 @@ func (x *MoveError) GetFocusedPageId() string {
 }
 
 type SetProxyRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Empty/omitted = clear the proxy.
 	ProxyHost     *string `protobuf:"bytes,3,opt,name=proxy_host,json=proxyHost,proto3,oneof" json:"proxy_host,omitempty"`
 	ProxyPort     *int32  `protobuf:"varint,4,opt,name=proxy_port,json=proxyPort,proto3,oneof" json:"proxy_port,omitempty"`
@@ -5218,9 +5218,9 @@ func (x *SetProxyRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetProxyRequest) GetApiKey() string {
+func (x *SetProxyRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5270,7 +5270,7 @@ func (x *SetProxyRequest) GetMasqueProxy() string {
 type GetPagesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5312,9 +5312,9 @@ func (x *GetPagesRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetPagesRequest) GetApiKey() string {
+func (x *GetPagesRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5519,7 +5519,7 @@ func (x *SessionUsage) GetBytesSent() float64 {
 type GetUsageRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5561,9 +5561,9 @@ func (x *GetUsageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetUsageRequest) GetApiKey() string {
+func (x *GetUsageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5632,7 +5632,7 @@ func (x *GetUsageResponse) GetError() *CommandError {
 type NavigateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Url           string                 `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
 	Referrer      *string                `protobuf:"bytes,5,opt,name=referrer,proto3,oneof" json:"referrer,omitempty"`
@@ -5678,9 +5678,9 @@ func (x *NavigateRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *NavigateRequest) GetApiKey() string {
+func (x *NavigateRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5786,7 +5786,7 @@ func (x *NavigateResponse) GetError() *CommandError {
 type LoadHTMLRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Url           string                 `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
 	Html          string                 `protobuf:"bytes,5,opt,name=html,proto3" json:"html,omitempty"`
@@ -5833,9 +5833,9 @@ func (x *LoadHTMLRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *LoadHTMLRequest) GetApiKey() string {
+func (x *LoadHTMLRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -5876,11 +5876,11 @@ func (x *LoadHTMLRequest) GetStatusCode() int32 {
 }
 
 type EvaluateRequest struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	SessionId  string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey     string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId     string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
-	Expression string                 `protobuf:"bytes,4,opt,name=expression,proto3" json:"expression,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	Expression   string                 `protobuf:"bytes,4,opt,name=expression,proto3" json:"expression,omitempty"`
 	// Where the expression runs (see Container): the document the chain leads
 	// to, with __wrc.scope set when it ends at an element. Empty: the main
 	// document. A chain has to lead to one document, so `any` is not for here.
@@ -5934,9 +5934,9 @@ func (x *EvaluateRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *EvaluateRequest) GetApiKey() string {
+func (x *EvaluateRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6083,10 +6083,10 @@ func (x *EvaluateResponse) GetError() *CommandError {
 // Note: named "WaitForAnyParams" instead of "WaitForAnyRequest" to avoid
 // colliding with the rpc method name "WaitForAnyRequest" (network intercept).
 type WaitForAnyParams struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// Each condition says where it looks (WaitCondition.in).
 	Conditions    []*WaitCondition `protobuf:"bytes,4,rep,name=conditions,proto3" json:"conditions,omitempty"`
 	Timeout       *float64         `protobuf:"fixed64,6,opt,name=timeout,proto3,oneof" json:"timeout,omitempty"`
@@ -6131,9 +6131,9 @@ func (x *WaitForAnyParams) GetSessionId() string {
 	return ""
 }
 
-func (x *WaitForAnyParams) GetApiKey() string {
+func (x *WaitForAnyParams) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6162,7 +6162,7 @@ func (x *WaitForAnyParams) GetTimeout() float64 {
 type SelectOptionRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6215,9 +6215,9 @@ func (x *SelectOptionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SelectOptionRequest) GetApiKey() string {
+func (x *SelectOptionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6288,7 +6288,7 @@ func (x *SelectOptionRequest) GetFireEvents() bool {
 type ScrollToRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref           *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector      *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6335,9 +6335,9 @@ func (x *ScrollToRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ScrollToRequest) GetApiKey() string {
+func (x *ScrollToRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6380,7 +6380,7 @@ func (x *ScrollToRequest) GetIn() []*Container {
 type MoveToRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6430,9 +6430,9 @@ func (x *MoveToRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *MoveToRequest) GetApiKey() string {
+func (x *MoveToRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6489,7 +6489,7 @@ func (x *MoveToRequest) GetY() float64 {
 type ClickRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6545,9 +6545,9 @@ func (x *ClickRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ClickRequest) GetApiKey() string {
+func (x *ClickRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6625,7 +6625,7 @@ func (x *ClickRequest) GetAction() string {
 type DragRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6677,9 +6677,9 @@ func (x *DragRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *DragRequest) GetApiKey() string {
+func (x *DragRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6750,7 +6750,7 @@ func (x *DragRequest) GetAbsoluteY() float64 {
 type FillRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -6808,9 +6808,9 @@ func (x *FillRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *FillRequest) GetApiKey() string {
+func (x *FillRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6879,9 +6879,9 @@ func (x *FillRequest) GetSteadyTime() float64 {
 }
 
 type SetBlockListRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// URL wildcard patterns to block. Empty list clears the blocklist.
 	Patterns      []string `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -6925,9 +6925,9 @@ func (x *SetBlockListRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetBlockListRequest) GetApiKey() string {
+func (x *SetBlockListRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -6940,9 +6940,9 @@ func (x *SetBlockListRequest) GetPatterns() []string {
 }
 
 type SetStaticPathsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// URL wildcard patterns to match. Empty disables caching.
 	Patterns      []string `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
 	BlobName      string   `protobuf:"bytes,4,opt,name=blob_name,json=blobName,proto3" json:"blob_name,omitempty"`
@@ -6987,9 +6987,9 @@ func (x *SetStaticPathsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetStaticPathsRequest) GetApiKey() string {
+func (x *SetStaticPathsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7009,10 +7009,10 @@ func (x *SetStaticPathsRequest) GetBlobName() string {
 }
 
 type WaitForAnyRequestRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	Patterns  []string               `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	Patterns     []string               `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
 	// Per-pattern abort flag (1 = block, 0 = observe only). Omit to observe all.
 	AbortFlags    []int32  `protobuf:"varint,4,rep,packed,name=abort_flags,json=abortFlags,proto3" json:"abort_flags,omitempty"`
 	Timeout       *float64 `protobuf:"fixed64,5,opt,name=timeout,proto3,oneof" json:"timeout,omitempty"`
@@ -7057,9 +7057,9 @@ func (x *WaitForAnyRequestRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *WaitForAnyRequestRequest) GetApiKey() string {
+func (x *WaitForAnyRequestRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7156,10 +7156,10 @@ func (x *WaitForAnyRequestResponse) GetError() *CommandError {
 }
 
 type WaitForAnyResponseRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	Patterns  []string               `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	Patterns     []string               `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
 	// Per-pattern abort flag (1 = replace with empty 200, 0 = pass through).
 	AbortFlags    []int32  `protobuf:"varint,4,rep,packed,name=abort_flags,json=abortFlags,proto3" json:"abort_flags,omitempty"`
 	Timeout       *float64 `protobuf:"fixed64,5,opt,name=timeout,proto3,oneof" json:"timeout,omitempty"`
@@ -7204,9 +7204,9 @@ func (x *WaitForAnyResponseRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *WaitForAnyResponseRequest) GetApiKey() string {
+func (x *WaitForAnyResponseRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7305,7 +7305,7 @@ func (x *WaitForAnyResponseResponse) GetError() *CommandError {
 type ModifyRequestRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	UrlPattern    string                 `protobuf:"bytes,3,opt,name=url_pattern,json=urlPattern,proto3" json:"url_pattern,omitempty"`
 	Modifications []*HeaderModification  `protobuf:"bytes,4,rep,name=modifications,proto3" json:"modifications,omitempty"`
 	// Override POST/PUT/PATCH body. Empty = no body change.
@@ -7352,9 +7352,9 @@ func (x *ModifyRequestRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ModifyRequestRequest) GetApiKey() string {
+func (x *ModifyRequestRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7450,9 +7450,9 @@ func (x *ModifyRequestResponse) GetError() *CommandError {
 }
 
 type StartNetworkCaptureRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// URL wildcards to capture; empty captures everything in the session.
 	// Prefix an entry with "!" to exclude it.
 	Patterns []string `protobuf:"bytes,3,rep,name=patterns,proto3" json:"patterns,omitempty"`
@@ -7503,9 +7503,9 @@ func (x *StartNetworkCaptureRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StartNetworkCaptureRequest) GetApiKey() string {
+func (x *StartNetworkCaptureRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7534,7 +7534,7 @@ func (x *StartNetworkCaptureRequest) GetBodyPatterns() []string {
 type StopNetworkCaptureRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7576,9 +7576,9 @@ func (x *StopNetworkCaptureRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StopNetworkCaptureRequest) GetApiKey() string {
+func (x *StopNetworkCaptureRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -7650,7 +7650,7 @@ func (x *StopNetworkCaptureResponse) GetError() *CommandError {
 type StreamNetworkExchangesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -7692,9 +7692,9 @@ func (x *StreamNetworkExchangesRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StreamNetworkExchangesRequest) GetApiKey() string {
+func (x *StreamNetworkExchangesRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8045,9 +8045,9 @@ func (x *NetworkExchange) GetError() string {
 }
 
 type GetNetworkBodyRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// request_body_id or response_body_id of an exchange.
 	BodyId string `protobuf:"bytes,3,opt,name=body_id,json=bodyId,proto3" json:"body_id,omitempty"`
 	// First byte to read; 0 when unset.
@@ -8096,9 +8096,9 @@ func (x *GetNetworkBodyRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetNetworkBodyRequest) GetApiKey() string {
+func (x *GetNetworkBodyRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8211,7 +8211,7 @@ func (x *GetNetworkBodyResponse) GetError() *CommandError {
 type GetCookiesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8253,9 +8253,9 @@ func (x *GetCookiesRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetCookiesRequest) GetApiKey() string {
+func (x *GetCookiesRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8326,7 +8326,7 @@ func (x *GetCookiesResponse) GetError() *CommandError {
 type SetCookiesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	Cookies       []*CookieParam         `protobuf:"bytes,3,rep,name=cookies,proto3" json:"cookies,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -8369,9 +8369,9 @@ func (x *SetCookiesRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetCookiesRequest) GetApiKey() string {
+func (x *SetCookiesRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8386,7 +8386,7 @@ func (x *SetCookiesRequest) GetCookies() []*CookieParam {
 type ClearCookiesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -8428,9 +8428,9 @@ func (x *ClearCookiesRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ClearCookiesRequest) GetApiKey() string {
+func (x *ClearCookiesRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8544,9 +8544,9 @@ func (x *StorageOriginEntry) GetItems() []*StorageItem {
 }
 
 type GetStorageRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// If set, only this origin is returned (e.g. "https://example.com").
 	// Otherwise all origins with localStorage data are returned.
 	Origin        *string `protobuf:"bytes,3,opt,name=origin,proto3,oneof" json:"origin,omitempty"`
@@ -8591,9 +8591,9 @@ func (x *GetStorageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetStorageRequest) GetApiKey() string {
+func (x *GetStorageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8670,9 +8670,9 @@ func (x *GetStorageResponse) GetError() *CommandError {
 }
 
 type SetStorageRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Entries to write, grouped by origin. Accepts the same structure
 	// GetStorage returns, so a dump can be fed back verbatim.
 	Storage []*StorageOriginEntry `protobuf:"bytes,3,rep,name=storage,proto3" json:"storage,omitempty"`
@@ -8719,9 +8719,9 @@ func (x *SetStorageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetStorageRequest) GetApiKey() string {
+func (x *SetStorageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -8741,9 +8741,9 @@ func (x *SetStorageRequest) GetClearFirst() bool {
 }
 
 type ClearStorageRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// If set, only this origin's storage is deleted; otherwise all origins.
 	Origin        *string `protobuf:"bytes,3,opt,name=origin,proto3,oneof" json:"origin,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -8787,9 +8787,9 @@ func (x *ClearStorageRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ClearStorageRequest) GetApiKey() string {
+func (x *ClearStorageRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9080,9 +9080,9 @@ func (x *ClientIdentity) GetProxy() *ProxyConfig {
 }
 
 type GetClientIdentityRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Include the context's cookies in the response.
 	IncludeCookies *bool `protobuf:"varint,3,opt,name=include_cookies,json=includeCookies,proto3,oneof" json:"include_cookies,omitempty"`
 	// Include the context's localStorage in the response.
@@ -9130,9 +9130,9 @@ func (x *GetClientIdentityRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetClientIdentityRequest) GetApiKey() string {
+func (x *GetClientIdentityRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9403,7 +9403,7 @@ func (x *AuthSession) GetDbscSessions() []*DbscSession {
 type GetAuthSessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -9445,9 +9445,9 @@ func (x *GetAuthSessionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetAuthSessionRequest) GetApiKey() string {
+func (x *GetAuthSessionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9517,9 +9517,9 @@ func (x *GetAuthSessionResponse) GetError() *CommandError {
 }
 
 type SetAuthSessionRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Session to import (as returned by GetAuthSession).
 	Session       *AuthSession `protobuf:"bytes,3,opt,name=session,proto3" json:"session,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -9563,9 +9563,9 @@ func (x *SetAuthSessionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SetAuthSessionRequest) GetApiKey() string {
+func (x *SetAuthSessionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9578,11 +9578,11 @@ func (x *SetAuthSessionRequest) GetSession() *AuthSession {
 }
 
 type GetDOMRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
-	FrameId   *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	FrameId      *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	// -1 = full tree (default), 0 = root only, N = root + N descendant levels.
 	Depth         *int32 `protobuf:"varint,5,opt,name=depth,proto3,oneof" json:"depth,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -9626,9 +9626,9 @@ func (x *GetDOMRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetDOMRequest) GetApiKey() string {
+func (x *GetDOMRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9719,10 +9719,10 @@ func (x *GetDOMResponse) GetError() *CommandError {
 }
 
 type GetObservationRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// Safety net against runaway documents; max_total_tokens is the limit that
 	// normally binds. Default 800.
 	MaxElementsPerFrame *int32 `protobuf:"varint,4,opt,name=max_elements_per_frame,json=maxElementsPerFrame,proto3,oneof" json:"max_elements_per_frame,omitempty"`
@@ -9791,9 +9791,9 @@ func (x *GetObservationRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetObservationRequest) GetApiKey() string {
+func (x *GetObservationRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -9943,7 +9943,7 @@ func (x *GetObservationResponse) GetError() *CommandError {
 type GetDOMHashRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	FrameId       *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -9987,9 +9987,9 @@ func (x *GetDOMHashRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetDOMHashRequest) GetApiKey() string {
+func (x *GetDOMHashRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10053,9 +10053,9 @@ func (x *GetDOMHashResponse) GetHash() string {
 }
 
 type StartDomMirrorRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Levels to serialize up front. Default 2 (#document -> <html> ->
 	// <head>/<body>) — enough to draw a collapsed tree. -1 walks everything and
 	// defeats the point of the mirror.
@@ -10104,9 +10104,9 @@ func (x *StartDomMirrorRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StartDomMirrorRequest) GetApiKey() string {
+func (x *StartDomMirrorRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10222,7 +10222,7 @@ func (x *StartDomMirrorResponse) GetError() *CommandError {
 type StopDomMirrorRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,4,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -10265,9 +10265,9 @@ func (x *StopDomMirrorRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StopDomMirrorRequest) GetApiKey() string {
+func (x *StopDomMirrorRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10282,7 +10282,7 @@ func (x *StopDomMirrorRequest) GetPageId() string {
 type GetDomChildrenRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	BackendNodeId int32                  `protobuf:"varint,3,opt,name=backend_node_id,json=backendNodeId,proto3" json:"backend_node_id,omitempty"`
 	FrameId       *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	// Levels below the node. Default 1.
@@ -10329,9 +10329,9 @@ func (x *GetDomChildrenRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetDomChildrenRequest) GetApiKey() string {
+func (x *GetDomChildrenRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10443,7 +10443,7 @@ func (x *GetDomChildrenResponse) GetError() *CommandError {
 type ReleaseDomSubtreeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	BackendNodeId int32                  `protobuf:"varint,3,opt,name=backend_node_id,json=backendNodeId,proto3" json:"backend_node_id,omitempty"`
 	FrameId       *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	PageId        string                 `protobuf:"bytes,5,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
@@ -10488,9 +10488,9 @@ func (x *ReleaseDomSubtreeRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ReleaseDomSubtreeRequest) GetApiKey() string {
+func (x *ReleaseDomSubtreeRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10519,7 +10519,7 @@ func (x *ReleaseDomSubtreeRequest) GetPageId() string {
 type RevealDomNodeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	BackendNodeId int32                  `protobuf:"varint,3,opt,name=backend_node_id,json=backendNodeId,proto3" json:"backend_node_id,omitempty"`
 	FrameId       *string                `protobuf:"bytes,4,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	PageId        string                 `protobuf:"bytes,5,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
@@ -10564,9 +10564,9 @@ func (x *RevealDomNodeRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *RevealDomNodeRequest) GetApiKey() string {
+func (x *RevealDomNodeRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10670,7 +10670,7 @@ func (x *RevealDomNodeResponse) GetError() *CommandError {
 type GetDomRevisionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	FrameId       *string                `protobuf:"bytes,3,opt,name=frame_id,json=frameId,proto3,oneof" json:"frame_id,omitempty"`
 	PageId        string                 `protobuf:"bytes,4,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -10714,9 +10714,9 @@ func (x *GetDomRevisionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetDomRevisionRequest) GetApiKey() string {
+func (x *GetDomRevisionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -10800,9 +10800,9 @@ func (x *GetDomRevisionResponse) GetError() *CommandError {
 }
 
 type StreamDomEventsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Only this page's mirror events are delivered.
 	PageId        string `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -10846,9 +10846,9 @@ func (x *StreamDomEventsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StreamDomEventsRequest) GetApiKey() string {
+func (x *StreamDomEventsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11079,10 +11079,10 @@ func (*DomEvent_Update) isDomEvent_Event() {}
 func (*DomEvent_Resync) isDomEvent_Event() {}
 
 type InspectAtPositionRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// Viewport-relative CSS pixels.
 	X             float64 `protobuf:"fixed64,4,opt,name=x,proto3" json:"x,omitempty"`
 	Y             float64 `protobuf:"fixed64,5,opt,name=y,proto3" json:"y,omitempty"`
@@ -11127,9 +11127,9 @@ func (x *InspectAtPositionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *InspectAtPositionRequest) GetApiKey() string {
+func (x *InspectAtPositionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11285,7 +11285,7 @@ func (x *InspectAtPositionResponse) GetFrame() *FrameRef {
 type GetNodeRefRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	BackendNodeId int32                  `protobuf:"varint,4,opt,name=backend_node_id,json=backendNodeId,proto3" json:"backend_node_id,omitempty"`
 	// The frame the mirror reported the node in. Omitted: the main frame.
@@ -11331,9 +11331,9 @@ func (x *GetNodeRefRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetNodeRefRequest) GetApiKey() string {
+func (x *GetNodeRefRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11434,10 +11434,10 @@ func (x *GetNodeRefResponse) GetError() *CommandError {
 }
 
 type HighlightNodeRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// A node of the DOM mirror, by the ids the mirror gave it. <= 0 (and no
 	// ref) clears all highlights.
 	BackendNodeId int32   `protobuf:"varint,4,opt,name=backend_node_id,json=backendNodeId,proto3" json:"backend_node_id,omitempty"`
@@ -11486,9 +11486,9 @@ func (x *HighlightNodeRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *HighlightNodeRequest) GetApiKey() string {
+func (x *HighlightNodeRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11526,7 +11526,7 @@ func (x *HighlightNodeRequest) GetRef() string {
 type InsertTextRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Text          string                 `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -11570,9 +11570,9 @@ func (x *InsertTextRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *InsertTextRequest) GetApiKey() string {
+func (x *InsertTextRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11599,11 +11599,11 @@ func (x *InsertTextRequest) GetText() string {
 // typing between two keys (see EnableCaptchaAutoSolve); one that could not be
 // solved ends it with code "captcha_failed".
 type TypeRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
-	Text      string                 `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	Text         string                 `protobuf:"bytes,4,opt,name=text,proto3" json:"text,omitempty"`
 	// Clear the currently focused field first (Ctrl+A, Delete). Default false.
 	ClearFirst    *bool `protobuf:"varint,5,opt,name=clear_first,json=clearFirst,proto3,oneof" json:"clear_first,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -11647,9 +11647,9 @@ func (x *TypeRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *TypeRequest) GetApiKey() string {
+func (x *TypeRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11679,10 +11679,10 @@ func (x *TypeRequest) GetClearFirst() bool {
 // full press cycles (down + char + up) call PressKey followed by ReleaseKey,
 // or use one of the higher-level typing helpers in the SDK.
 type PressKeyRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// DOM key value (e.g. "a", "Enter", "ArrowDown", "Shift").
 	Key string `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
 	// DOM code value (e.g. "KeyA", "Enter", "ArrowDown", "ShiftLeft").
@@ -11732,9 +11732,9 @@ func (x *PressKeyRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *PressKeyRequest) GetApiKey() string {
+func (x *PressKeyRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11777,7 +11777,7 @@ func (x *PressKeyRequest) GetLocation() int32 {
 type ReleaseKeyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Key           string                 `protobuf:"bytes,4,opt,name=key,proto3" json:"key,omitempty"`
 	Code          *string                `protobuf:"bytes,5,opt,name=code,proto3,oneof" json:"code,omitempty"`
@@ -11824,9 +11824,9 @@ func (x *ReleaseKeyRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ReleaseKeyRequest) GetApiKey() string {
+func (x *ReleaseKeyRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11869,7 +11869,7 @@ func (x *ReleaseKeyRequest) GetLocation() int32 {
 type GetSelectionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -11912,9 +11912,9 @@ func (x *GetSelectionRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetSelectionRequest) GetApiKey() string {
+func (x *GetSelectionRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -11995,10 +11995,10 @@ func (x *GetSelectionResponse) GetError() *CommandError {
 // Page.captureScreenshot), independent of any active WRC.startStream video
 // stream, and works with both GPU (hardware) and software compositing.
 type ScreenshotRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
-	PageId    string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	// Image format: "png" (default), "jpeg", or "webp".
 	Format *string `protobuf:"bytes,4,opt,name=format,proto3,oneof" json:"format,omitempty"`
 	// Encode quality 0-100 for "jpeg"/"webp" (ignored for "png"). Default 90.
@@ -12044,9 +12044,9 @@ func (x *ScreenshotRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ScreenshotRequest) GetApiKey() string {
+func (x *ScreenshotRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12160,7 +12160,7 @@ func (x *ScreenshotResponse) GetError() *CommandError {
 type ReadCanvasRequest struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey       string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId       string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	Ref          *string                `protobuf:"bytes,4,opt,name=ref,proto3,oneof" json:"ref,omitempty"`
 	Selector     *string                `protobuf:"bytes,5,opt,name=selector,proto3,oneof" json:"selector,omitempty"`
@@ -12218,9 +12218,9 @@ func (x *ReadCanvasRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ReadCanvasRequest) GetApiKey() string {
+func (x *ReadCanvasRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12412,9 +12412,9 @@ func (x *ReadCanvasResponse) GetError() *CommandError {
 }
 
 type SolveCaptchaRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Total time budget in ms. 0 = server default (60s).
 	TimeoutMs int32 `protobuf:"varint,3,opt,name=timeout_ms,json=timeoutMs,proto3" json:"timeout_ms,omitempty"`
 	// Retry the solve flow this many times before giving up.
@@ -12465,9 +12465,9 @@ func (x *SolveCaptchaRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *SolveCaptchaRequest) GetApiKey() string {
+func (x *SolveCaptchaRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12598,9 +12598,9 @@ func (x *SolveCaptchaResponse) GetError() *CommandError {
 }
 
 type EnableCaptchaAutoSolveRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Budget for one solve in milliseconds. 0/omitted: 60000.
 	SolveTimeoutMs *int32 `protobuf:"varint,3,opt,name=solve_timeout_ms,json=solveTimeoutMs,proto3,oneof" json:"solve_timeout_ms,omitempty"`
 	// Per-solve interaction retries, as in SolveCaptcha. 0/omitted uses the
@@ -12659,9 +12659,9 @@ func (x *EnableCaptchaAutoSolveRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *EnableCaptchaAutoSolveRequest) GetApiKey() string {
+func (x *EnableCaptchaAutoSolveRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12704,7 +12704,7 @@ func (x *EnableCaptchaAutoSolveRequest) GetMaxSolvesPerMinute() int32 {
 type DisableCaptchaAutoSolveRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12746,9 +12746,9 @@ func (x *DisableCaptchaAutoSolveRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *DisableCaptchaAutoSolveRequest) GetApiKey() string {
+func (x *DisableCaptchaAutoSolveRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12881,7 +12881,7 @@ func (x *IceServer) GetCredential() string {
 type GetStreamConfigRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12923,9 +12923,9 @@ func (x *GetStreamConfigRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *GetStreamConfigRequest) GetApiKey() string {
+func (x *GetStreamConfigRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -12978,9 +12978,9 @@ func (x *GetStreamConfigResponse) GetIceServers() []*IceServer {
 }
 
 type StartStreamRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// The client's SDP offer. The browser sets it as the remote description and
 	// returns its answer. Relay policy, frame rate and bitrate are decided by the
 	// server — the client only offers.
@@ -13026,9 +13026,9 @@ func (x *StartStreamRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StartStreamRequest) GetApiKey() string {
+func (x *StartStreamRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13120,7 +13120,7 @@ func (x *StartStreamResponse) GetError() *CommandError {
 type StopStreamRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -13162,9 +13162,9 @@ func (x *StopStreamRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StopStreamRequest) GetApiKey() string {
+func (x *StopStreamRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13235,9 +13235,9 @@ func (x *ScriptLogEntry) GetTimestamp() int64 {
 }
 
 type RunScriptRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// JavaScript source. Runs with `browser` bound to the page, so the script
 	// needs no setup of its own.
 	Source string `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
@@ -13284,9 +13284,9 @@ func (x *RunScriptRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *RunScriptRequest) GetApiKey() string {
+func (x *RunScriptRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13396,7 +13396,7 @@ func (x *RunScriptResponse) GetTruncated() bool {
 type StartScriptRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	Source        string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`
 	PageId        string                 `protobuf:"bytes,4,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -13440,9 +13440,9 @@ func (x *StartScriptRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StartScriptRequest) GetApiKey() string {
+func (x *StartScriptRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13507,9 +13507,9 @@ func (x *StartScriptResponse) GetRunId() string {
 }
 
 type StopScriptsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// The run to cancel. Empty cancels every run on the page — the
 	// distinction is deliberately explicit, because there is no undo for either.
 	RunId         string `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
@@ -13555,9 +13555,9 @@ func (x *StopScriptsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StopScriptsRequest) GetApiKey() string {
+func (x *StopScriptsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13678,7 +13678,7 @@ func (x *ScriptRun) GetRunningMs() int64 {
 type ListScriptRunsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey        string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	SessionToken  string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	PageId        string                 `protobuf:"bytes,3,opt,name=page_id,json=pageId,proto3" json:"page_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -13721,9 +13721,9 @@ func (x *ListScriptRunsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *ListScriptRunsRequest) GetApiKey() string {
+func (x *ListScriptRunsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -13782,9 +13782,9 @@ func (x *ListScriptRunsResponse) GetRuns() []*ScriptRun {
 }
 
 type StreamScriptEventsRequest struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	SessionId string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
-	ApiKey    string                 `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3" json:"api_key,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionId    string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	SessionToken string                 `protobuf:"bytes,2,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	// Report only this run. Empty reports every run on the page, which is what
 	// a dashboard wants and what a single follower does not.
 	RunId         string `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
@@ -13830,9 +13830,9 @@ func (x *StreamScriptEventsRequest) GetSessionId() string {
 	return ""
 }
 
-func (x *StreamScriptEventsRequest) GetApiKey() string {
+func (x *StreamScriptEventsRequest) GetSessionToken() string {
 	if x != nil {
-		return x.ApiKey
+		return x.SessionToken
 	}
 	return ""
 }
@@ -14122,42 +14122,42 @@ const file_wrc_proto_rawDesc = "" +
 	"\x0fopener_frame_id\x18\n" +
 	" \x01(\tH\x01R\ropenerFrameId\x88\x01\x01B\x11\n" +
 	"\x0f_opener_page_idB\x12\n" +
-	"\x10_opener_frame_id\"K\n" +
+	"\x10_opener_frame_id\"W\n" +
 	"\x11CreatePageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xa1\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xa1\x01\n" +
 	"\x12CreatePageResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12-\n" +
 	"\x04page\x18\x02 \x01(\v2\x19.browserscale.v1.PageInfoR\x04page\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"O\n" +
+	"\x06_error\"[\n" +
 	"\x15GetFocusedPageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"1\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"1\n" +
 	"\x16GetFocusedPageResponse\x12\x17\n" +
-	"\apage_id\x18\x01 \x01(\tR\x06pageId\"c\n" +
+	"\apage_id\x18\x01 \x01(\tR\x06pageId\"o\n" +
 	"\x10FocusPageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
-	"\apage_id\x18\x03 \x01(\tR\x06pageId\"c\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\apage_id\x18\x03 \x01(\tR\x06pageId\"o\n" +
 	"\x10ClosePageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\"\xb2\x01\n" +
 	"\x11ClosePageResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12+\n" +
 	"\x0ffocused_page_id\x18\x02 \x01(\tH\x00R\rfocusedPageId\x88\x01\x01\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x01R\x05error\x88\x01\x01B\x12\n" +
 	"\x10_focused_page_idB\b\n" +
-	"\x06_error\"T\n" +
+	"\x06_error\"`\n" +
 	"\x1aStreamContextEventsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xe0\x04\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xe0\x04\n" +
 	"\fContextEvent\x12>\n" +
 	"\bsnapshot\x18\x01 \x01(\v2 .browserscale.v1.ContextSnapshotH\x00R\bsnapshot\x12<\n" +
 	"\vpage_opened\x18\x02 \x01(\v2\x19.browserscale.v1.PageInfoH\x00R\n" +
@@ -14424,11 +14424,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x0f_match_selectorB\x16\n" +
 	"\x14_match_js_expressionB\x12\n" +
 	"\x10_action_selectorB\x17\n" +
-	"\x15_action_js_expression\"\xe6\x04\n" +
+	"\x15_action_js_expression\"\xf2\x04\n" +
 	"\x12AddReactionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12*\n" +
 	"\x0ematch_selector\x18\x04 \x01(\tH\x00R\rmatchSelector\x88\x01\x01\x123\n" +
 	"\x13match_js_expression\x18\x05 \x01(\tH\x01R\x11matchJsExpression\x88\x01\x01\x12*\n" +
@@ -14455,22 +14455,22 @@ const file_wrc_proto_rawDesc = "" +
 	"reactionId\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"p\n" +
+	"\x06_error\"|\n" +
 	"\x15RemoveReactionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1f\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
 	"\vreaction_id\x18\x03 \x01(\tR\n" +
 	"reactionId\"\x90\x01\n" +
 	"\x16RemoveReactionResponse\x12\x18\n" +
 	"\aremoved\x18\x01 \x01(\bR\aremoved\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"g\n" +
+	"\x06_error\"s\n" +
 	"\x14ListReactionsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\"\xb2\x01\n" +
 	"\x15ListReactionsResponse\x12;\n" +
 	"\treactions\x18\x01 \x03(\v2\x1d.browserscale.v1.ReactionInfoR\treactions\x12\x18\n" +
@@ -14586,11 +14586,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12+\n" +
 	"\x0ffocused_page_id\x18\x03 \x01(\tH\x00R\rfocusedPageId\x88\x01\x01B\x12\n" +
-	"\x10_focused_page_id\"\x9f\x03\n" +
+	"\x10_focused_page_id\"\xab\x03\n" +
 	"\x0fSetProxyRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\"\n" +
 	"\n" +
 	"proxy_host\x18\x03 \x01(\tH\x00R\tproxyHost\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -14604,11 +14604,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x0f_proxy_usernameB\x11\n" +
 	"\x0f_proxy_passwordB\x0f\n" +
 	"\r_proxy_schemeB\x0f\n" +
-	"\r_masque_proxy\"I\n" +
+	"\r_masque_proxy\"U\n" +
 	"\x0fGetPagesRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xa1\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xa1\x01\n" +
 	"\x10GetPagesResponse\x12/\n" +
 	"\x05pages\x18\x01 \x03(\v2\x19.browserscale.v1.PageInfoR\x05pages\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
@@ -14626,20 +14626,20 @@ const file_wrc_proto_rawDesc = "" +
 	"\x0eframes_created\x18\a \x01(\x05R\rframesCreated\x12%\n" +
 	"\x0ebytes_received\x18\b \x01(\x01R\rbytesReceived\x12\x1d\n" +
 	"\n" +
-	"bytes_sent\x18\t \x01(\x01R\tbytesSent\"I\n" +
+	"bytes_sent\x18\t \x01(\x01R\tbytesSent\"U\n" +
 	"\x0fGetUsageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xa5\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xa5\x01\n" +
 	"\x10GetUsageResponse\x123\n" +
 	"\x05usage\x18\x01 \x01(\v2\x1d.browserscale.v1.SessionUsageR\x05usage\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xcd\x01\n" +
+	"\x06_error\"\xd9\x01\n" +
 	"\x0fNavigateRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x10\n" +
 	"\x03url\x18\x04 \x01(\tR\x03url\x12\x1f\n" +
 	"\breferrer\x18\x05 \x01(\tH\x00R\breferrer\x88\x01\x01\x12\x1d\n" +
@@ -14652,22 +14652,22 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03url\x18\x02 \x01(\tR\x03url\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xf1\x01\n" +
+	"\x06_error\"\xfd\x01\n" +
 	"\x0fLoadHTMLRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x10\n" +
 	"\x03url\x18\x04 \x01(\tR\x03url\x12\x12\n" +
 	"\x04html\x18\x05 \x01(\tR\x04html\x121\n" +
 	"\aheaders\x18\x06 \x03(\v2\x17.browserscale.v1.HeaderR\aheaders\x12$\n" +
 	"\vstatus_code\x18\a \x01(\x05H\x00R\n" +
 	"statusCode\x88\x01\x01B\x0e\n" +
-	"\f_status_code\"\xf4\x01\n" +
+	"\f_status_code\"\x80\x02\n" +
 	"\x0fEvaluateRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x1e\n" +
 	"\n" +
 	"expression\x18\x04 \x01(\tR\n" +
@@ -14686,22 +14686,22 @@ const file_wrc_proto_rawDesc = "" +
 	"\x05frame\x18\a \x01(\v2\x19.browserscale.v1.FrameRefR\x05frame\x12\x18\n" +
 	"\asuccess\x18\x05 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x06 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xd4\x01\n" +
+	"\x06_error\"\xe0\x01\n" +
 	"\x10WaitForAnyParams\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12>\n" +
 	"\n" +
 	"conditions\x18\x04 \x03(\v2\x1e.browserscale.v1.WaitConditionR\n" +
 	"conditions\x12\x1d\n" +
 	"\atimeout\x18\x06 \x01(\x01H\x00R\atimeout\x88\x01\x01B\n" +
 	"\n" +
-	"\b_timeoutJ\x04\b\x05\x10\x06\"\xbd\x03\n" +
+	"\b_timeoutJ\x04\b\x05\x10\x06\"\xc9\x03\n" +
 	"\x13SelectOptionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14719,11 +14719,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x06_indexB\b\n" +
 	"\x06_valueB\a\n" +
 	"\x05_textB\x0e\n" +
-	"\f_fire_events\"\x97\x02\n" +
+	"\f_fire_events\"\xa3\x02\n" +
 	"\x0fScrollToRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14731,11 +14731,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x02in\x18\a \x03(\v2\x1a.browserscale.v1.ContainerR\x02inB\x06\n" +
 	"\x04_refB\v\n" +
 	"\t_selectorB\x10\n" +
-	"\x0e_js_expression\"\xc7\x02\n" +
+	"\x0e_js_expression\"\xd3\x02\n" +
 	"\rMoveToRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14747,11 +14747,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\t_selectorB\x10\n" +
 	"\x0e_js_expressionB\x04\n" +
 	"\x02_xB\x04\n" +
-	"\x02_y\"\xcc\x03\n" +
+	"\x02_y\"\xd8\x03\n" +
 	"\fClickRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14771,11 +14771,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\f_click_countB\x04\n" +
 	"\x02_xB\x04\n" +
 	"\x02_yB\t\n" +
-	"\a_action\"\xd3\x03\n" +
+	"\a_action\"\xdf\x03\n" +
 	"\vDragRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14794,11 +14794,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\t_offset_xB\v\n" +
 	"\t_offset_yB\r\n" +
 	"\v_absolute_xB\r\n" +
-	"\v_absolute_y\"\xbe\x03\n" +
+	"\v_absolute_y\"\xca\x03\n" +
 	"\vFillRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -14817,22 +14817,22 @@ const file_wrc_proto_rawDesc = "" +
 	"\f_clear_firstB\n" +
 	"\n" +
 	"\b_timeoutB\x0e\n" +
-	"\f_steady_time\"i\n" +
+	"\f_steady_time\"u\n" +
 	"\x13SetBlockListRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1a\n" +
-	"\bpatterns\x18\x03 \x03(\tR\bpatterns\"\x88\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1a\n" +
+	"\bpatterns\x18\x03 \x03(\tR\bpatterns\"\x94\x01\n" +
 	"\x15SetStaticPathsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1a\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1a\n" +
 	"\bpatterns\x18\x03 \x03(\tR\bpatterns\x12\x1b\n" +
-	"\tblob_name\x18\x04 \x01(\tR\bblobName\"\xba\x01\n" +
+	"\tblob_name\x18\x04 \x01(\tR\bblobName\"\xc6\x01\n" +
 	"\x18WaitForAnyRequestRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1a\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1a\n" +
 	"\bpatterns\x18\x03 \x03(\tR\bpatterns\x12\x1f\n" +
 	"\vabort_flags\x18\x04 \x03(\x05R\n" +
 	"abortFlags\x12\x1d\n" +
@@ -14844,11 +14844,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\arequest\x18\x02 \x01(\v2#.browserscale.v1.InterceptedRequestR\arequest\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xbb\x01\n" +
+	"\x06_error\"\xc7\x01\n" +
 	"\x19WaitForAnyResponseRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1a\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1a\n" +
 	"\bpatterns\x18\x03 \x03(\tR\bpatterns\x12\x1f\n" +
 	"\vabort_flags\x18\x04 \x03(\x05R\n" +
 	"abortFlags\x12\x1d\n" +
@@ -14860,11 +14860,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\bresponse\x18\x02 \x01(\v2$.browserscale.v1.InterceptedResponseR\bresponse\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\x87\x02\n" +
+	"\x06_error\"\x93\x02\n" +
 	"\x14ModifyRequestRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1f\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1f\n" +
 	"\vurl_pattern\x18\x03 \x01(\tR\n" +
 	"urlPattern\x12I\n" +
 	"\rmodifications\x18\x04 \x03(\v2#.browserscale.v1.HeaderModificationR\rmodifications\x12\x17\n" +
@@ -14877,27 +14877,27 @@ const file_wrc_proto_rawDesc = "" +
 	"\arequest\x18\x01 \x01(\v2#.browserscale.v1.InterceptedRequestR\arequest\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xb9\x01\n" +
+	"\x06_error\"\xc5\x01\n" +
 	"\x1aStartNetworkCaptureRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1a\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1a\n" +
 	"\bpatterns\x18\x03 \x03(\tR\bpatterns\x12\x16\n" +
 	"\x06bodies\x18\x04 \x01(\tR\x06bodies\x12#\n" +
-	"\rbody_patterns\x18\x05 \x03(\tR\fbodyPatternsJ\x04\b\x06\x10\aJ\x04\b\a\x10\b\"S\n" +
+	"\rbody_patterns\x18\x05 \x03(\tR\fbodyPatternsJ\x04\b\x06\x10\aJ\x04\b\a\x10\b\"_\n" +
 	"\x19StopNetworkCaptureRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\x94\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\x94\x01\n" +
 	"\x1aStopNetworkCaptureResponse\x12\x18\n" +
 	"\astopped\x18\x01 \x01(\bR\astopped\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"W\n" +
+	"\x06_error\"c\n" +
 	"\x1dStreamNetworkExchangesRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"n\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"n\n" +
 	"\x14NetworkExchangeEvent\x12<\n" +
 	"\bexchange\x18\x01 \x01(\v2 .browserscale.v1.NetworkExchangeR\bexchange\x12\x18\n" +
 	"\adropped\x18\x02 \x01(\x04R\adropped\"\xa3\t\n" +
@@ -14934,11 +14934,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x12response_body_size\x18\x1f \x01(\x03R\x10responseBodySize\x126\n" +
 	"\x17response_body_truncated\x18\x18 \x01(\bR\x15responseBodyTruncated\x12.\n" +
 	"\x13encoded_data_length\x18\x1a \x01(\x03R\x11encodedDataLength\x12\x14\n" +
-	"\x05error\x18\x1b \x01(\tR\x05errorJ\x04\b\f\x10\rJ\x04\b\x17\x10\x18J\x04\b\x19\x10\x1aR\frequest_bodyR\rresponse_bodyR\x16response_body_captured\"\xb8\x01\n" +
+	"\x05error\x18\x1b \x01(\tR\x05errorJ\x04\b\f\x10\rJ\x04\b\x17\x10\x18J\x04\b\x19\x10\x1aR\frequest_bodyR\rresponse_bodyR\x16response_body_captured\"\xc4\x01\n" +
 	"\x15GetNetworkBodyRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\abody_id\x18\x03 \x01(\tR\x06bodyId\x12\x1b\n" +
 	"\x06offset\x18\x04 \x01(\x03H\x00R\x06offset\x88\x01\x01\x12\x1b\n" +
 	"\x06length\x18\x05 \x01(\x03H\x01R\x06length\x88\x01\x01B\t\n" +
@@ -14951,54 +14951,54 @@ const file_wrc_proto_rawDesc = "" +
 	"\ttruncated\x18\x03 \x01(\bR\ttruncated\x12\x18\n" +
 	"\asuccess\x18\x04 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x05 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"K\n" +
+	"\x06_error\"W\n" +
 	"\x11GetCookiesRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xaa\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xaa\x01\n" +
 	"\x12GetCookiesResponse\x126\n" +
 	"\acookies\x18\x01 \x03(\v2\x1c.browserscale.v1.CookieParamR\acookies\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\x83\x01\n" +
+	"\x06_error\"\x8f\x01\n" +
 	"\x11SetCookiesRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x126\n" +
-	"\acookies\x18\x03 \x03(\v2\x1c.browserscale.v1.CookieParamR\acookies\"M\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x126\n" +
+	"\acookies\x18\x03 \x03(\v2\x1c.browserscale.v1.CookieParamR\acookies\"Y\n" +
 	"\x13ClearCookiesRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"5\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"5\n" +
 	"\vStorageItem\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value\"`\n" +
 	"\x12StorageOriginEntry\x12\x16\n" +
 	"\x06origin\x18\x01 \x01(\tR\x06origin\x122\n" +
-	"\x05items\x18\x02 \x03(\v2\x1c.browserscale.v1.StorageItemR\x05items\"s\n" +
+	"\x05items\x18\x02 \x03(\v2\x1c.browserscale.v1.StorageItemR\x05items\"\x7f\n" +
 	"\x11GetStorageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1b\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1b\n" +
 	"\x06origin\x18\x03 \x01(\tH\x00R\x06origin\x88\x01\x01B\t\n" +
 	"\a_origin\"\xb1\x01\n" +
 	"\x12GetStorageResponse\x12=\n" +
 	"\astorage\x18\x01 \x03(\v2#.browserscale.v1.StorageOriginEntryR\astorage\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xc0\x01\n" +
+	"\x06_error\"\xcc\x01\n" +
 	"\x11SetStorageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12=\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12=\n" +
 	"\astorage\x18\x03 \x03(\v2#.browserscale.v1.StorageOriginEntryR\astorage\x12$\n" +
 	"\vclear_first\x18\x04 \x01(\bH\x00R\n" +
 	"clearFirst\x88\x01\x01B\x0e\n" +
-	"\f_clear_first\"u\n" +
+	"\f_clear_first\"\x81\x01\n" +
 	"\x13ClearStorageRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1b\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1b\n" +
 	"\x06origin\x18\x03 \x01(\tH\x00R\x06origin\x88\x01\x01B\t\n" +
 	"\a_origin\"9\n" +
 	"\aUaBrand\x12\x14\n" +
@@ -15025,11 +15025,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x06brands\x18\n" +
 	" \x03(\v2\x18.browserscale.v1.UaBrandR\x06brands\x12D\n" +
 	"\x11full_version_list\x18\v \x03(\v2\x18.browserscale.v1.UaBrandR\x0ffullVersionList\x122\n" +
-	"\x05proxy\x18\f \x01(\v2\x1c.browserscale.v1.ProxyConfigR\x05proxy\"\x95\x02\n" +
+	"\x05proxy\x18\f \x01(\v2\x1c.browserscale.v1.ProxyConfigR\x05proxy\"\xa1\x02\n" +
 	"\x18GetClientIdentityRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12,\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12,\n" +
 	"\x0finclude_cookies\x18\x03 \x01(\bH\x00R\x0eincludeCookies\x88\x01\x01\x12,\n" +
 	"\x0finclude_storage\x18\x04 \x01(\bH\x01R\x0eincludeStorage\x88\x01\x01\x12*\n" +
 	"\x0estorage_origin\x18\x05 \x01(\tH\x02R\rstorageOrigin\x88\x01\x01B\x12\n" +
@@ -15060,27 +15060,27 @@ const file_wrc_proto_rawDesc = "" +
 	"\x0e_refresh_tokenB\x16\n" +
 	"\x14_wrapped_binding_keyB\x1a\n" +
 	"\x18_signin_scoped_device_idB\x0f\n" +
-	"\r_sync_consent\"O\n" +
+	"\r_sync_consent\"[\n" +
 	"\x15GetAuthSessionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\xbf\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\xbf\x01\n" +
 	"\x16GetAuthSessionResponse\x12;\n" +
 	"\asession\x18\x01 \x01(\v2\x1c.browserscale.v1.AuthSessionH\x00R\asession\x88\x01\x01\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x01R\x05error\x88\x01\x01B\n" +
 	"\n" +
 	"\b_sessionB\b\n" +
-	"\x06_error\"\x87\x01\n" +
+	"\x06_error\"\x93\x01\n" +
 	"\x15SetAuthSessionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x126\n" +
-	"\asession\x18\x03 \x01(\v2\x1c.browserscale.v1.AuthSessionR\asession\"\xb2\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x126\n" +
+	"\asession\x18\x03 \x01(\v2\x1c.browserscale.v1.AuthSessionR\asession\"\xbe\x01\n" +
 	"\rGetDOMRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x1e\n" +
 	"\bframe_id\x18\x04 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x19\n" +
 	"\x05depth\x18\x05 \x01(\x05H\x01R\x05depth\x88\x01\x01B\v\n" +
@@ -15090,11 +15090,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03dom\x18\x01 \x01(\tR\x03dom\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\x9a\x05\n" +
+	"\x06_error\"\xa6\x05\n" +
 	"\x15GetObservationRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x128\n" +
 	"\x16max_elements_per_frame\x18\x04 \x01(\x05H\x00R\x13maxElementsPerFrame\x88\x01\x01\x12+\n" +
 	"\x0fmax_text_length\x18\x05 \x01(\x05H\x01R\rmaxTextLength\x88\x01\x01\x12\x1b\n" +
@@ -15120,20 +15120,20 @@ const file_wrc_proto_rawDesc = "" +
 	"\vobservation\x18\x01 \x01(\tR\vobservation\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_errorJ\x04\b\x02\x10\x03R\x10observation_json\"\x91\x01\n" +
+	"\x06_errorJ\x04\b\x02\x10\x03R\x10observation_json\"\x9d\x01\n" +
 	"\x11GetDOMHashRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x1e\n" +
 	"\bframe_id\x18\x04 \x01(\tH\x00R\aframeId\x88\x01\x01B\v\n" +
 	"\t_frame_id\"(\n" +
 	"\x12GetDOMHashResponse\x12\x12\n" +
-	"\x04hash\x18\x01 \x01(\tR\x04hash\"\xbb\x01\n" +
+	"\x04hash\x18\x01 \x01(\tR\x04hash\"\xc7\x01\n" +
 	"\x15StartDomMirrorRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x19\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x19\n" +
 	"\x05depth\x18\x04 \x01(\x05H\x00R\x05depth\x88\x01\x01\x12\x1b\n" +
 	"\x06pierce\x18\x05 \x01(\bH\x01R\x06pierce\x88\x01\x01\x12\x17\n" +
 	"\apage_id\x18\x06 \x01(\tR\x06pageIdB\b\n" +
@@ -15145,16 +15145,16 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03seq\x18\x03 \x01(\x04R\x03seq\x12\x18\n" +
 	"\asuccess\x18\x05 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x06 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_errorJ\x04\b\x04\x10\x05\"m\n" +
+	"\x06_errorJ\x04\b\x04\x10\x05\"y\n" +
 	"\x14StopDomMirrorRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
-	"\apage_id\x18\x04 \x01(\tR\x06pageIdJ\x04\b\x03\x10\x04\"\xe2\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
+	"\apage_id\x18\x04 \x01(\tR\x06pageIdJ\x04\b\x03\x10\x04\"\xee\x01\n" +
 	"\x15GetDomChildrenRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12&\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12&\n" +
 	"\x0fbackend_node_id\x18\x03 \x01(\x05R\rbackendNodeId\x12\x1e\n" +
 	"\bframe_id\x18\x04 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x19\n" +
 	"\x05depth\x18\x05 \x01(\x05H\x01R\x05depth\x88\x01\x01\x12\x17\n" +
@@ -15166,19 +15166,19 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03seq\x18\x02 \x01(\x04R\x03seq\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xc0\x01\n" +
+	"\x06_error\"\xcc\x01\n" +
 	"\x18ReleaseDomSubtreeRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12&\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12&\n" +
 	"\x0fbackend_node_id\x18\x03 \x01(\x05R\rbackendNodeId\x12\x1e\n" +
 	"\bframe_id\x18\x04 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x17\n" +
 	"\apage_id\x18\x05 \x01(\tR\x06pageIdB\v\n" +
-	"\t_frame_id\"\xbc\x01\n" +
+	"\t_frame_id\"\xc8\x01\n" +
 	"\x14RevealDomNodeRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12&\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12&\n" +
 	"\x0fbackend_node_id\x18\x03 \x01(\x05R\rbackendNodeId\x12\x1e\n" +
 	"\bframe_id\x18\x04 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x17\n" +
 	"\apage_id\x18\x05 \x01(\tR\x06pageIdB\v\n" +
@@ -15188,11 +15188,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03seq\x18\x02 \x01(\x04R\x03seq\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\x95\x01\n" +
+	"\x06_error\"\xa1\x01\n" +
 	"\x15GetDomRevisionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1e\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1e\n" +
 	"\bframe_id\x18\x03 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x17\n" +
 	"\apage_id\x18\x04 \x01(\tR\x06pageIdB\v\n" +
 	"\t_frame_id\"\x92\x01\n" +
@@ -15200,11 +15200,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\x04R\brevision\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"i\n" +
+	"\x06_error\"u\n" +
 	"\x16StreamDomEventsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\"N\n" +
 	"\tDomUpdate\x12\x19\n" +
 	"\bframe_id\x18\x01 \x01(\tR\aframeId\x12\x10\n" +
@@ -15215,11 +15215,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\bDomEvent\x124\n" +
 	"\x06update\x18\x01 \x01(\v2\x1a.browserscale.v1.DomUpdateH\x00R\x06update\x124\n" +
 	"\x06resync\x18\x02 \x01(\v2\x1a.browserscale.v1.DomResyncH\x00R\x06resyncB\a\n" +
-	"\x05eventJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05\"\x87\x01\n" +
+	"\x05eventJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05\"\x93\x01\n" +
 	"\x18InspectAtPositionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\f\n" +
 	"\x01x\x18\x04 \x01(\x01R\x01x\x12\f\n" +
 	"\x01y\x18\x05 \x01(\x01R\x01y\"\x8b\x03\n" +
@@ -15236,11 +15236,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x03ref\x18\t \x01(\tR\x03ref\x12/\n" +
 	"\x05frame\x18\n" +
 	" \x01(\v2\x19.browserscale.v1.FrameRefR\x05frameB\b\n" +
-	"\x06_error\"\xb9\x01\n" +
+	"\x06_error\"\xc5\x01\n" +
 	"\x11GetNodeRefRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12&\n" +
 	"\x0fbackend_node_id\x18\x04 \x01(\x05R\rbackendNodeId\x12\x1e\n" +
 	"\bframe_id\x18\x05 \x01(\tH\x00R\aframeId\x88\x01\x01B\v\n" +
@@ -15250,36 +15250,36 @@ const file_wrc_proto_rawDesc = "" +
 	"\x05frame\x18\x02 \x01(\v2\x19.browserscale.v1.FrameRefR\x05frame\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xdb\x01\n" +
+	"\x06_error\"\xe7\x01\n" +
 	"\x14HighlightNodeRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12&\n" +
 	"\x0fbackend_node_id\x18\x04 \x01(\x05R\rbackendNodeId\x12\x1e\n" +
 	"\bframe_id\x18\x05 \x01(\tH\x00R\aframeId\x88\x01\x01\x12\x15\n" +
 	"\x03ref\x18\x06 \x01(\tH\x01R\x03ref\x88\x01\x01B\v\n" +
 	"\t_frame_idB\x06\n" +
-	"\x04_ref\"x\n" +
+	"\x04_ref\"\x84\x01\n" +
 	"\x11InsertTextRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x12\n" +
-	"\x04text\x18\x04 \x01(\tR\x04text\"\xa8\x01\n" +
+	"\x04text\x18\x04 \x01(\tR\x04text\"\xb4\x01\n" +
 	"\vTypeRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x12\n" +
 	"\x04text\x18\x04 \x01(\tR\x04text\x12$\n" +
 	"\vclear_first\x18\x05 \x01(\bH\x00R\n" +
 	"clearFirst\x88\x01\x01B\x0e\n" +
-	"\f_clear_first\"\xf5\x01\n" +
+	"\f_clear_first\"\x81\x02\n" +
 	"\x0fPressKeyRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x10\n" +
 	"\x03key\x18\x04 \x01(\tR\x03key\x12\x17\n" +
 	"\x04code\x18\x05 \x01(\tH\x00R\x04code\x88\x01\x01\x12!\n" +
@@ -15288,11 +15288,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x05_codeB\f\n" +
 	"\n" +
 	"_modifiersB\v\n" +
-	"\t_location\"\xf7\x01\n" +
+	"\t_location\"\x83\x02\n" +
 	"\x11ReleaseKeyRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x10\n" +
 	"\x03key\x18\x04 \x01(\tR\x03key\x12\x17\n" +
 	"\x04code\x18\x05 \x01(\tH\x00R\x04code\x88\x01\x01\x12!\n" +
@@ -15301,21 +15301,21 @@ const file_wrc_proto_rawDesc = "" +
 	"\x05_codeB\f\n" +
 	"\n" +
 	"_modifiersB\v\n" +
-	"\t_location\"f\n" +
+	"\t_location\"r\n" +
 	"\x13GetSelectionRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\"\x88\x01\n" +
 	"\x14GetSelectionResponse\x12\x12\n" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x03 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xb7\x01\n" +
+	"\x06_error\"\xc3\x01\n" +
 	"\x11ScreenshotRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x1b\n" +
 	"\x06format\x18\x04 \x01(\tH\x00R\x06format\x88\x01\x01\x12\x1d\n" +
 	"\aquality\x18\x05 \x01(\x05H\x01R\aquality\x88\x01\x01B\t\n" +
@@ -15329,11 +15329,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x06height\x18\x03 \x01(\x05R\x06height\x12\x18\n" +
 	"\asuccess\x18\x04 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x05 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xdc\x03\n" +
+	"\x06_error\"\xe8\x03\n" +
 	"\x11ReadCanvasRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\x12\x15\n" +
 	"\x03ref\x18\x04 \x01(\tH\x00R\x03ref\x88\x01\x01\x12\x1f\n" +
 	"\bselector\x18\x05 \x01(\tH\x01R\bselector\x88\x01\x01\x12(\n" +
@@ -15366,11 +15366,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\x06height\x18\x06 \x01(\x05R\x06height\x12!\n" +
 	"\forigin_clean\x18\a \x01(\bR\voriginClean\x128\n" +
 	"\x05error\x18\b \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"\xcf\x01\n" +
+	"\x06_error\"\xdb\x01\n" +
 	"\x13SolveCaptchaRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1d\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1d\n" +
 	"\n" +
 	"timeout_ms\x18\x03 \x01(\x05R\ttimeoutMs\x12!\n" +
 	"\fretry_amount\x18\x04 \x01(\x05R\vretryAmount\x12\x17\n" +
@@ -15383,11 +15383,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\bsolve_id\x18\x04 \x01(\tH\x00R\asolveId\x88\x01\x01\x128\n" +
 	"\x05error\x18\x05 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x01R\x05error\x88\x01\x01B\v\n" +
 	"\t_solve_idB\b\n" +
-	"\x06_error\"\x8a\x03\n" +
+	"\x06_error\"\x96\x03\n" +
 	"\x1dEnableCaptchaAutoSolveRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12-\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12-\n" +
 	"\x10solve_timeout_ms\x18\x03 \x01(\x05H\x00R\x0esolveTimeoutMs\x88\x01\x01\x12&\n" +
 	"\fretry_amount\x18\x04 \x01(\x05H\x01R\vretryAmount\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -15399,11 +15399,11 @@ const file_wrc_proto_rawDesc = "" +
 	"\v_on_failureB\f\n" +
 	"\n" +
 	"_unfocusedB\x18\n" +
-	"\x16_max_solves_per_minute\"X\n" +
+	"\x16_max_solves_per_minute\"d\n" +
 	"\x1eDisableCaptchaAutoSolveRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"\x9b\x01\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"\x9b\x01\n" +
 	"\x1fDisableCaptchaAutoSolveResponse\x12\x1a\n" +
 	"\bdisabled\x18\x01 \x01(\bR\bdisabled\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x128\n" +
@@ -15416,18 +15416,18 @@ const file_wrc_proto_rawDesc = "" +
 	"credential\x18\x03 \x01(\tH\x01R\n" +
 	"credential\x88\x01\x01B\v\n" +
 	"\t_usernameB\r\n" +
-	"\v_credential\"P\n" +
+	"\v_credential\"\\\n" +
 	"\x16GetStreamConfigRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\"V\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\"V\n" +
 	"\x17GetStreamConfigResponse\x12;\n" +
 	"\vice_servers\x18\x01 \x03(\v2\x1a.browserscale.v1.IceServerR\n" +
-	"iceServers\"o\n" +
+	"iceServers\"{\n" +
 	"\x12StartStreamRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x1b\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x1b\n" +
 	"\toffer_sdp\x18\x03 \x01(\tR\bofferSdpJ\x04\b\x04\x10\x05\"\xc5\x01\n" +
 	"\x13StartStreamResponse\x12\x1d\n" +
 	"\n" +
@@ -15435,19 +15435,19 @@ const file_wrc_proto_rawDesc = "" +
 	"\bviewport\x18\x02 \x01(\v2\x15.browserscale.v1.RectR\bviewport\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\bR\asuccess\x128\n" +
 	"\x05error\x18\x04 \x01(\v2\x1d.browserscale.v1.CommandErrorH\x00R\x05error\x88\x01\x01B\b\n" +
-	"\x06_error\"Q\n" +
+	"\x06_error\"]\n" +
 	"\x11StopStreamRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKeyJ\x04\b\x03\x10\x04\"^\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionTokenJ\x04\b\x03\x10\x04\"^\n" +
 	"\x0eScriptLogEntry\x12\x14\n" +
 	"\x05level\x18\x01 \x01(\tR\x05level\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x1c\n" +
-	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\"{\n" +
+	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\"\x87\x01\n" +
 	"\x10RunScriptRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x16\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x16\n" +
 	"\x06source\x18\x03 \x01(\tR\x06source\x12\x17\n" +
 	"\apage_id\x18\x04 \x01(\tR\x06pageId\"\xad\x01\n" +
 	"\x11RunScriptResponse\x12\x18\n" +
@@ -15455,19 +15455,19 @@ const file_wrc_proto_rawDesc = "" +
 	"\x06result\x18\x02 \x01(\tR\x06result\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x121\n" +
 	"\x03log\x18\x04 \x03(\v2\x1f.browserscale.v1.ScriptLogEntryR\x03log\x12\x1c\n" +
-	"\ttruncated\x18\x05 \x01(\bR\ttruncated\"}\n" +
+	"\ttruncated\x18\x05 \x01(\bR\ttruncated\"\x89\x01\n" +
 	"\x12StartScriptRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x16\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x16\n" +
 	"\x06source\x18\x03 \x01(\tR\x06source\x12\x17\n" +
 	"\apage_id\x18\x04 \x01(\tR\x06pageId\",\n" +
 	"\x13StartScriptResponse\x12\x15\n" +
-	"\x06run_id\x18\x01 \x01(\tR\x05runId\"|\n" +
+	"\x06run_id\x18\x01 \x01(\tR\x05runId\"\x88\x01\n" +
 	"\x12StopScriptsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x15\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12\x17\n" +
 	"\apage_id\x18\x04 \x01(\tR\x06pageId\"/\n" +
 	"\x13StopScriptsResponse\x12\x18\n" +
@@ -15475,18 +15475,18 @@ const file_wrc_proto_rawDesc = "" +
 	"\tScriptRun\x12\x15\n" +
 	"\x06run_id\x18\x01 \x01(\tR\x05runId\x12\x1d\n" +
 	"\n" +
-	"running_ms\x18\x02 \x01(\x03R\trunningMs\"h\n" +
+	"running_ms\x18\x02 \x01(\x03R\trunningMs\"t\n" +
 	"\x15ListScriptRunsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x17\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x17\n" +
 	"\apage_id\x18\x03 \x01(\tR\x06pageId\"H\n" +
 	"\x16ListScriptRunsResponse\x12.\n" +
-	"\x04runs\x18\x01 \x03(\v2\x1a.browserscale.v1.ScriptRunR\x04runs\"\x83\x01\n" +
+	"\x04runs\x18\x01 \x03(\v2\x1a.browserscale.v1.ScriptRunR\x04runs\"\x8f\x01\n" +
 	"\x19StreamScriptEventsRequest\x12\x1d\n" +
 	"\n" +
-	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x17\n" +
-	"\aapi_key\x18\x02 \x01(\tR\x06apiKey\x12\x15\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12#\n" +
+	"\rsession_token\x18\x02 \x01(\tR\fsessionToken\x12\x15\n" +
 	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12\x17\n" +
 	"\apage_id\x18\x04 \x01(\tR\x06pageId\"W\n" +
 	"\tScriptLog\x12\x15\n" +

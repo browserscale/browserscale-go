@@ -334,7 +334,7 @@ func (p *Page) MirrorDom(ctx context.Context, opts DomMirrorOptions, onChange Do
 	}
 	streamCtx, cancel := context.WithCancel(ctx)
 	stream, err := p.client.StreamDomEvents(streamCtx, &generated.StreamDomEventsRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		cancel()
@@ -371,7 +371,7 @@ func (p *Page) MirrorDom(ctx context.Context, opts DomMirrorOptions, onChange Do
 
 	// Snapshot only now: taken before the subscription exists, changes between
 	// the two would be lost with nothing to indicate it.
-	snapshot, err := p.StartDomMirror(ctx, opts)
+	snapshot, err := p.openDomMirror(ctx, opts)
 	if err != nil {
 		cancel()
 		<-m.finished
@@ -386,6 +386,35 @@ func (p *Page) MirrorDom(ctx context.Context, opts DomMirrorOptions, onChange Do
 	}
 	m.notify()
 	return m, nil
+}
+
+// openDomMirror takes a mirror's opening snapshot. A page that has just
+// opened, or is navigating, answers mirror_failed for a moment: its document
+// is being replaced and the one that follows cannot be serialized yet. That is
+// the window resync waits out, and a mirror started the moment a tab is
+// reported open lands in it, so the first snapshot gets the same patience. Any
+// other failure is returned as it comes.
+func (p *Page) openDomMirror(ctx context.Context, opts DomMirrorOptions) (*DomSnapshot, error) {
+	var last error
+	for attempt := 0; attempt < domResyncAttempts; attempt++ {
+		if attempt > 0 {
+			select {
+			case <-time.After(domResyncRetryDelay):
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			}
+		}
+		snapshot, err := p.StartDomMirror(ctx, opts)
+		if err == nil {
+			return snapshot, nil
+		}
+		var failed *CommandError
+		if !errors.As(err, &failed) || failed.Code != "mirror_failed" {
+			return nil, err
+		}
+		last = err
+	}
+	return nil, last
 }
 
 // StartDomMirror starts (or restarts) the page's mirror and returns the main
@@ -408,7 +437,7 @@ func (p *Page) MirrorDom(ctx context.Context, opts DomMirrorOptions, onChange Do
 // @see [CommandError] for recovering the code with errors.As
 func (p *Page) StartDomMirror(ctx context.Context, opts DomMirrorOptions) (*DomSnapshot, error) {
 	req := &generated.StartDomMirrorRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Depth: intPtr(opts.Depth),
 	}
 	if opts.Pierce {
@@ -432,7 +461,7 @@ func (p *Page) StartDomMirror(ctx context.Context, opts DomMirrorOptions) (*DomS
 // than a failure, so there are no error codes to branch on.
 func (p *Page) StopDomMirror(ctx context.Context) error {
 	resp, err := p.client.StopDomMirror(ctx, &generated.StopDomMirrorRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return err
@@ -466,7 +495,7 @@ func (p *Page) StopDomMirror(ctx context.Context) error {
 // @see [CommandError] for recovering the code with errors.As
 func (p *Page) GetDomChildren(ctx context.Context, backendNodeId int32, frameId string, depth int32) (*DomChildren, error) {
 	resp, err := p.client.GetDomChildren(ctx, &generated.GetDomChildrenRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		BackendNodeId: backendNodeId,
 		FrameId:       strPtr(frameId),
 		Depth:         intPtr(depth),
@@ -496,7 +525,7 @@ func (p *Page) GetDomChildren(ctx context.Context, backendNodeId int32, frameId 
 // @see [CommandError] for recovering the code with errors.As
 func (p *Page) ReleaseDomSubtree(ctx context.Context, backendNodeId int32, frameId string) error {
 	resp, err := p.client.ReleaseDomSubtree(ctx, &generated.ReleaseDomSubtreeRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		BackendNodeId: backendNodeId,
 		FrameId:       strPtr(frameId),
 	})
@@ -529,7 +558,7 @@ func (p *Page) ReleaseDomSubtree(ctx context.Context, backendNodeId int32, frame
 // @see [CommandError] for recovering the code with errors.As
 func (p *Page) RevealDomNode(ctx context.Context, backendNodeId int32, frameId string) (*DomPath, error) {
 	resp, err := p.client.RevealDomNode(ctx, &generated.RevealDomNodeRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		BackendNodeId: backendNodeId,
 		FrameId:       strPtr(frameId),
 	})
@@ -560,7 +589,7 @@ func (p *Page) RevealDomNode(ctx context.Context, backendNodeId int32, frameId s
 // no error codes to branch on.
 func (p *Page) GetDomRevision(ctx context.Context, frameId string) (uint64, error) {
 	resp, err := p.client.GetDomRevision(ctx, &generated.GetDomRevisionRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		FrameId: strPtr(frameId),
 	})
 	if err != nil {

@@ -123,7 +123,7 @@ type ScriptEventHandler func(ScriptEvent)
 //	fmt.Println(result.Success, result.Result)
 func (p *Page) RunScript(ctx context.Context, source string) (*ScriptResult, error) {
 	resp, err := p.client.RunScript(ctx, &generated.RunScriptRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Source: source,
 	})
 	if err != nil {
@@ -206,7 +206,7 @@ func (p *Page) StartScript(ctx context.Context, source string, onEvent ScriptEve
 	// subscription and the pump, which is what that buffer is for.
 	streamCtx, cancel := context.WithCancel(ctx)
 	stream, err := p.client.StreamScriptEvents(streamCtx, &generated.StreamScriptEventsRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		cancel()
@@ -222,7 +222,7 @@ func (p *Page) StartScript(ctx context.Context, source string, onEvent ScriptEve
 	}
 
 	runId, err := p.client.StartScript(streamCtx, &generated.StartScriptRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Source: source,
 	})
 	if err != nil {
@@ -410,7 +410,7 @@ func (p *Page) FollowScript(ctx context.Context, runId string, onEvent ScriptEve
 	}
 	streamCtx, cancel := context.WithCancel(ctx)
 	stream, err := p.client.StreamScriptEvents(streamCtx, &generated.StreamScriptEventsRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		RunId: runId,
 	})
 	if err != nil {
@@ -509,7 +509,7 @@ func (f *ScriptFollow) pump() {
 //	_, err := page.StopScripts(ctx, "") // abandon everything running
 func (p *Page) StopScripts(ctx context.Context, runId string) (int, error) {
 	resp, err := p.client.StopScripts(ctx, &generated.StopScriptsRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		RunId: runId,
 	})
 	if err != nil {
@@ -540,7 +540,7 @@ func (p *Page) StopScripts(ctx context.Context, runId string) (int, error) {
 //	}
 func (p *Page) ListScriptRuns(ctx context.Context) ([]ScriptRunInfo, error) {
 	resp, err := p.client.ListScriptRuns(ctx, &generated.ListScriptRunsRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return nil, err

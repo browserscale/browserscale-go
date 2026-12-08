@@ -38,7 +38,7 @@ type IceServer struct {
 //	// configure your RTCPeerConnection with ice, then create an offer …
 func (c *CloudBrowser) GetStreamConfig(ctx context.Context) ([]IceServer, error) {
 	resp, err := c.client.GetStreamConfig(ctx, &generated.GetStreamConfigRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return nil, err
@@ -103,7 +103,7 @@ type StreamAnswer struct {
 //	// peer.SetRemoteDescription({type: "answer", sdp: stream.AnswerSDP}) …
 func (c *CloudBrowser) StartStream(ctx context.Context, offerSDP string) (StreamAnswer, error) {
 	req := &generated.StartStreamRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 		OfferSdp: offerSDP,
 	}
 	resp, err := c.client.StartStream(ctx, req)
@@ -136,7 +136,7 @@ func (c *CloudBrowser) StartStream(ctx context.Context, offerSDP string) (Stream
 //	if err := browser.StopStream(ctx); err != nil { log.Fatal(err) }
 func (c *CloudBrowser) StopStream(ctx context.Context) error {
 	resp, err := c.client.StopStream(ctx, &generated.StopStreamRequest{
-		SessionId: c.sessionId, ApiKey: c.apiKey,
+		SessionId: c.sessionId, SessionToken: c.sessionToken,
 	})
 	if err != nil {
 		return err

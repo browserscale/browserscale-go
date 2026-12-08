@@ -135,7 +135,7 @@ func (p *Page) fillWith(ctx context.Context, target *Locator, text string, o Fil
 	req := &generated.FillRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),

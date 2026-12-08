@@ -2,9 +2,11 @@ package browserscale
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strings"
 )
 
 type rentRequest struct {
@@ -17,20 +19,40 @@ type rentRequest struct {
 	CountryCode   string `json:"countryCode,omitempty"`
 	Timezone      string `json:"timezone,omitempty"`
 	Fingerprint   string `json:"fingerprint,omitempty"`
-	GpuEnabled    bool   `json:"gpuEnabled,omitempty"`
+	Gpu           string `json:"gpu,omitempty"`
 	ProxyScheme   string `json:"proxyScheme,omitempty"`
 	MasqueProxy   string `json:"masqueProxy,omitempty"`
 }
 
+// apiStatus is how every answer of the rent API says whether it worked.
+type apiStatus struct {
+	Success bool   `json:"success"`
+	Error   string `json:"error,omitempty"`
+	Message string `json:"message,omitempty"`
+}
+
+func (s *apiStatus) status() *apiStatus { return s }
+
 type rentResponse struct {
-	Success        bool   `json:"success"`
-	Error          string `json:"error"`
-	GrpcUrl        string `json:"grpcUrl"`
-	SessionId      string `json:"sessionId"`
-	CountryCode    string `json:"countryCode,omitempty"`
-	Timezone       string `json:"timezone,omitempty"`
-	AcceptLanguage string `json:"acceptLanguage,omitempty"`
-	Fingerprint    string `json:"fingerprint,omitempty"`
+	apiStatus
+	GrpcUrl   string `json:"grpcUrl"`
+	SessionId string `json:"sessionId"`
+	// SessionToken is what the session is driven with.
+	SessionToken   string    `json:"sessionToken"`
+	CountryCode    string    `json:"countryCode,omitempty"`
+	Timezone       string    `json:"timezone,omitempty"`
+	AcceptLanguage string    `json:"acceptLanguage,omitempty"`
+	Fingerprint    string    `json:"fingerprint,omitempty"`
+	Identity       *Identity `json:"identity,omitempty"`
+}
+
+// identity is what the answer says of the session's device. A server from
+// before it described the identity names only the token and the region.
+func (r *rentResponse) identity() Identity {
+	if r.Identity != nil {
+		return *r.Identity
+	}
+	return Identity{Token: r.Fingerprint, Country: r.CountryCode, Timezone: r.Timezone}
 }
 
 type stopRequest struct {
@@ -39,9 +61,8 @@ type stopRequest struct {
 }
 
 type stopResponse struct {
-	Success bool       `json:"success"`
-	Error   string     `json:"error,omitempty"`
-	Usage   *usageJSON `json:"usage,omitempty"`
+	apiStatus
+	Usage *usageJSON `json:"usage,omitempty"`
 }
 
 type usageJSON struct {
@@ -73,144 +94,171 @@ func (u *usageJSON) toSessionUsage() *SessionUsage {
 	}
 }
 
-var ApiEndpoint = "https://api.browserscale.cloud"
-
-func setApiEndpoint(endpoint string) {
-	ApiEndpoint = endpoint
+// rentAPI is where the rent API is and what reaches it.
+type rentAPI struct {
+	endpoint string
+	http     *http.Client
 }
 
-func callRentApi(config *BrowserConfig) (*rentResponse, error) {
-	rentData := rentRequest{
-		RentDuration:  config.rentDuration,
-		APIKey:        config.apiKey,
-		ProxyHost:     config.proxyHost,
-		ProxyPort:     config.proxyPort,
-		ProxyUsername: config.proxyUsername,
-		ProxyPassword: config.proxyPassword,
-		ProxyScheme:   string(config.proxyScheme),
-		MasqueProxy:   config.masqueProxy,
-	}
-	if config.countryCode != "" {
-		rentData.CountryCode = config.countryCode
-	}
-	if config.timezone != "" {
-		rentData.Timezone = config.timezone
-	}
-	if config.fingerprint != "" {
-		rentData.Fingerprint = config.fingerprint
-	}
-	if config.gpuEnabled {
-		rentData.GpuEnabled = true
-	}
+// The calls of the rent API, as RentError.Op names them.
+const (
+	opRent     = "rent"
+	opStop     = "stop"
+	opStopAll  = "stopAll"
+	opSessions = "sessions"
+	opConnect  = "connect"
+	opToken    = "sessionToken"
+)
 
-	rentJSON, err := json.Marshal(rentData)
-	if err != nil {
-		return nil, fmt.Errorf("failed to marshal rent request: %v", err)
+// failedTo is how an error says which call did not get through.
+func failedTo(op string) string {
+	switch op {
+	case opRent:
+		return "rent browser"
+	case opStop:
+		return "stop browser"
+	case opStopAll:
+		return "stop browsers"
+	case opSessions:
+		return "list browsers"
+	case opConnect:
+		return "connect to browser"
+	case opToken:
+		return "get a session token"
 	}
+	return "call the API"
+}
 
-	resp, err := http.Post(ApiEndpoint+"/rent", "application/json", bytes.NewBuffer(rentJSON))
+// post sends one call and reads its answer into out. An answer that says it
+// failed is a *RentError.
+func (a rentAPI) post(ctx context.Context, op, path string, in any, out interface{ status() *apiStatus }) error {
+	what := failedTo(op)
+	if ctx == nil {
+		ctx = context.Background()
+	}
+	body, err := json.Marshal(in)
 	if err != nil {
-		return nil, fmt.Errorf("failed to rent browser: %v", err)
+		return fmt.Errorf("failed to %s: %v", what, err)
+	}
+	endpoint := strings.TrimRight(a.endpoint, "/")
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint+path, bytes.NewReader(body))
+	if err != nil {
+		return fmt.Errorf("failed to %s: %v", what, err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	client := a.http
+	if client == nil {
+		client = http.DefaultClient
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("failed to %s: %w", what, err)
 	}
 	defer resp.Body.Close()
 
-	var rentResp rentResponse
-	if err := json.NewDecoder(resp.Body).Decode(&rentResp); err != nil {
-		return nil, fmt.Errorf("failed to decode rent response: %v", err)
+	if err := json.NewDecoder(resp.Body).Decode(out); err != nil {
+		// Named explicitly, because an endpoint can be missing on a
+		// deployment from before it: letting that fall through would report
+		// a JSON decode failure against an error page, which says nothing
+		// about the actual problem.
+		if resp.StatusCode == http.StatusNotFound {
+			return fmt.Errorf("failed to %s: the API at %s does not have %s", what, endpoint, path)
+		}
+		return fmt.Errorf("failed to %s: the API at %s answered HTTP %d with something that is not its JSON", what, endpoint, resp.StatusCode)
 	}
-	if !rentResp.Success {
-		return nil, fmt.Errorf("rent session failed: %s", rentResp.Error)
+	if st := out.status(); !st.Success {
+		code := st.Error
+		if code == "" {
+			code = fmt.Sprintf("HTTP_%d", resp.StatusCode)
+		}
+		return &RentError{Op: op, Code: code, Message: st.Message}
 	}
-	return &rentResp, nil
+	return nil
+}
+
+func (a rentAPI) rent(ctx context.Context, req rentRequest) (*rentResponse, error) {
+	var resp rentResponse
+	if err := a.post(ctx, opRent, "/rent", req, &resp); err != nil {
+		return nil, err
+	}
+	return &resp, nil
 }
 
 type stopAllResponse struct {
-	Success bool   `json:"success"`
-	Stopped int    `json:"stopped"`
-	Error   string `json:"error,omitempty"`
+	apiStatus
+	Stopped int `json:"stopped"`
 }
 
-func callStopAllApi(apiKey string) (int, error) {
-	stopJSON, err := json.Marshal(listSessionsRequest{APIKey: apiKey})
-	if err != nil {
-		return 0, fmt.Errorf("failed to marshal stopAll request: %v", err)
+func (a rentAPI) stopAll(ctx context.Context, apiKey string) (int, error) {
+	var resp stopAllResponse
+	if err := a.post(ctx, opStopAll, "/stopAll", listSessionsRequest{APIKey: apiKey}, &resp); err != nil {
+		return 0, err
 	}
-
-	resp, err := http.Post(ApiEndpoint+"/stopAll", "application/json", bytes.NewBuffer(stopJSON))
-	if err != nil {
-		return 0, fmt.Errorf("failed to stop browsers: %v", err)
-	}
-	defer resp.Body.Close()
-
-	var response stopAllResponse
-	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
-		return 0, fmt.Errorf("failed to decode stopAll response: %v", err)
-	}
-	if !response.Success {
-		return 0, fmt.Errorf("failed to stop browsers: %s", response.Error)
-	}
-	return response.Stopped, nil
+	return resp.Stopped, nil
 }
 
 type listSessionsRequest struct {
 	APIKey string `json:"apiKey"`
 }
 
+// sessionInfo is one running session as the API lists it.
+type sessionInfo struct {
+	SessionId string `json:"sessionId"`
+	// GrpcUrl is the endpoint the session is driven from.
+	GrpcUrl string `json:"grpcUrl"`
+	// StartTime is unix seconds.
+	StartTime int64 `json:"startTime"`
+	// RentDuration is the rental length in seconds; 0 means unlimited.
+	RentDuration int `json:"rentDuration"`
+	// RemainingSeconds counts down to the end of the rental, and is nil for
+	// an unlimited one.
+	RemainingSeconds *int   `json:"remainingSeconds"`
+	CountryCode      string `json:"countryCode"`
+	Timezone         string `json:"timezone"`
+	ProxyHost        string `json:"proxyHost"`
+	// PublicIp is the address the session egresses from.
+	PublicIp string `json:"publicIp"`
+	// Identity is the device the session is, nil on a deployment that does
+	// not list it yet.
+	Identity *Identity `json:"identity,omitempty"`
+}
+
 type listSessionsResponse struct {
-	Success  bool          `json:"success"`
-	Sessions []BrowserInfo `json:"sessions"`
-	Error    string        `json:"error,omitempty"`
+	apiStatus
+	Sessions []sessionInfo `json:"sessions"`
 }
 
-func callListSessionsApi(apiKey string) ([]BrowserInfo, error) {
-	listJSON, err := json.Marshal(listSessionsRequest{APIKey: apiKey})
-	if err != nil {
-		return nil, fmt.Errorf("failed to marshal list request: %v", err)
+func (a rentAPI) sessions(ctx context.Context, apiKey string) ([]sessionInfo, error) {
+	var resp listSessionsResponse
+	if err := a.post(ctx, opSessions, "/sessions", listSessionsRequest{APIKey: apiKey}, &resp); err != nil {
+		return nil, err
 	}
-
-	resp, err := http.Post(ApiEndpoint+"/sessions", "application/json", bytes.NewBuffer(listJSON))
-	if err != nil {
-		return nil, fmt.Errorf("failed to list browsers: %v", err)
-	}
-	defer resp.Body.Close()
-
-	// Named explicitly, because this is the one endpoint a caller can reach on a
-	// deployment that does not have it: listing came after rent and stop. Letting
-	// it fall through would report a JSON decode failure against an error page,
-	// which says nothing about the actual problem.
-	if resp.StatusCode == http.StatusNotFound {
-		return nil, fmt.Errorf("the API at %s does not support listing sessions", ApiEndpoint)
-	}
-
-	var response listSessionsResponse
-	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
-		return nil, fmt.Errorf("failed to decode list response: %v", err)
-	}
-	if !response.Success {
-		return nil, fmt.Errorf("failed to list browsers: %s", response.Error)
-	}
-	return response.Sessions, nil
+	return resp.Sessions, nil
 }
 
-func callStopBrowserApi(apiKey string, sessionId string) (*SessionUsage, error) {
-	stopData := stopRequest{SessionId: sessionId, APIKey: apiKey}
-	stopJSON, err := json.Marshal(stopData)
-	if err != nil {
-		return nil, fmt.Errorf("failed to marshal stop request: %v", err)
-	}
+type sessionTokenResponse struct {
+	apiStatus
+	GrpcUrl      string `json:"grpcUrl"`
+	SessionToken string `json:"sessionToken"`
+}
 
-	resp, err := http.Post(ApiEndpoint+"/stop", "application/json", bytes.NewBuffer(stopJSON))
-	if err != nil {
-		return nil, fmt.Errorf("failed to stop browser: %v", err)
+// sessionToken asks for a further token of a running session of the key's
+// account. op is the call it is made for, which is what a refusal names.
+func (a rentAPI) sessionToken(ctx context.Context, op, apiKey, sessionId string) (string, error) {
+	var resp sessionTokenResponse
+	if err := a.post(ctx, op, "/sessionToken", stopRequest{SessionId: sessionId, APIKey: apiKey}, &resp); err != nil {
+		return "", err
 	}
-	defer resp.Body.Close()
+	if resp.SessionToken == "" {
+		return "", fmt.Errorf("failed to %s: the API at %s returned no session token", failedTo(op), strings.TrimRight(a.endpoint, "/"))
+	}
+	return resp.SessionToken, nil
+}
 
-	var response stopResponse
-	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
-		return nil, fmt.Errorf("failed to decode stop response: %v", err)
+func (a rentAPI) stop(ctx context.Context, apiKey string, sessionId string) (*SessionUsage, error) {
+	var resp stopResponse
+	if err := a.post(ctx, opStop, "/stop", stopRequest{SessionId: sessionId, APIKey: apiKey}, &resp); err != nil {
+		return nil, err
 	}
-	if !response.Success {
-		return nil, fmt.Errorf("failed to stop browser: %s", response.Error)
-	}
-	return response.Usage.toSessionUsage(), nil
+	return resp.Usage.toSessionUsage(), nil
 }

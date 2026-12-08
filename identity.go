@@ -14,22 +14,15 @@ type UaBrand struct {
 	Version string
 }
 
-// ProxyConfig is the session's proxy as the browser uses it. An empty Host
-// means a direct connection. Masque is the HTTP/3 MASQUE proxy, if any.
-type ProxyConfig struct {
-	Scheme   string
-	Host     string
-	Port     int
-	Username string
-	Password string
-	Masque   string
-}
-
 // ClientIdentity is everything the browser reports about itself on the wire, so
 // an out-of-browser HTTP client can reproduce matching request headers: the
 // User-Agent, the full UA client-hint set, the Accept-Language, and the
 // session's proxy. Cookies and Storage are populated only when requested via
 // WithCookies / WithStorage.
+//
+// It is the session as a server sees its requests. What a page sees of the
+// device, and the token that brings the device back, is [Identity], which
+// [CloudBrowser.Identity] has without a call.
 type ClientIdentity struct {
 	UserAgent       string
 	AcceptLanguage  string
@@ -42,7 +35,9 @@ type ClientIdentity struct {
 	Wow64           bool
 	Brands          []UaBrand
 	FullVersionList []UaBrand
-	Proxy           ProxyConfig
+	// Proxy is the session's proxy as the browser uses it, the zero Proxy
+	// for a direct connection.
+	Proxy Proxy
 
 	// Cookies is set when GetClientIdentity is called WithCookies().
 	Cookies []CookieParam
@@ -103,7 +98,7 @@ func (c *CloudBrowser) GetClientIdentity(ctx context.Context, opts ...IdentityOp
 	for _, o := range opts {
 		o(&cfg)
 	}
-	req := &generated.GetClientIdentityRequest{SessionId: c.sessionId, ApiKey: c.apiKey}
+	req := &generated.GetClientIdentityRequest{SessionId: c.sessionId, SessionToken: c.sessionToken}
 	if cfg.includeCookies {
 		v := true
 		req.IncludeCookies = &v
@@ -145,7 +140,7 @@ func clientIdentityFromProto(resp *generated.GetClientIdentityResponse) *ClientI
 		id.Brands = brandsFromProto(p.Brands)
 		id.FullVersionList = brandsFromProto(p.FullVersionList)
 		if pr := p.Proxy; pr != nil {
-			id.Proxy = ProxyConfig{
+			id.Proxy = Proxy{
 				Scheme:   pr.Scheme,
 				Host:     pr.Host,
 				Port:     int(pr.Port),

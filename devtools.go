@@ -41,7 +41,7 @@ import (
 //	}
 func (p *Page) GetDOMHash(ctx context.Context, frameId string) (string, error) {
 	resp, err := p.client.GetDOMHash(ctx, &generated.GetDOMHashRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		FrameId: strPtr(frameId),
 	})
 	if err != nil {
@@ -81,7 +81,7 @@ func (p *Page) GetDOMHash(ctx context.Context, frameId string) (string, error) {
 //	}
 func (p *Page) InspectAtPosition(ctx context.Context, x, y float64) (*InspectResult, error) {
 	resp, err := p.client.InspectAtPosition(ctx, &generated.InspectAtPositionRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		X: x,
 		Y: y,
 	})
@@ -124,7 +124,7 @@ func (p *Page) InspectAtPosition(ctx context.Context, x, y float64) (*InspectRes
 //	}
 func (p *Page) Highlight(ctx context.Context, ref *Locator) error {
 	req := &generated.HighlightNodeRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	}
 	if ref != nil {
 		if ref.ref == "" {
@@ -172,7 +172,7 @@ func (p *Page) Highlight(ctx context.Context, ref *Locator) error {
 //	_, _ = page.Click(ctx, button)
 func (p *Page) NodeRef(ctx context.Context, backendNodeId int32, frameId string) (*Locator, error) {
 	resp, err := p.client.GetNodeRef(ctx, &generated.GetNodeRefRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		BackendNodeId: backendNodeId,
 		FrameId:       strPtr(frameId),
 	})
@@ -206,7 +206,7 @@ func (p *Page) NodeRef(ctx context.Context, backendNodeId int32, frameId string)
 //	}
 func (p *Page) HighlightNode(ctx context.Context, backendNodeId int32, frameId string) error {
 	resp, err := p.client.HighlightNode(ctx, &generated.HighlightNodeRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		BackendNodeId: backendNodeId,
 		FrameId:       strPtr(frameId),
 	})
@@ -241,7 +241,7 @@ func (p *Page) HighlightNode(ctx context.Context, backendNodeId int32, frameId s
 //	}
 func (p *Page) InsertText(ctx context.Context, text string) error {
 	resp, err := p.client.InsertText(ctx, &generated.InsertTextRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Text: text,
 	})
 	if err != nil {
@@ -285,7 +285,7 @@ func (p *Page) InsertText(ctx context.Context, text string) error {
 //	}
 func (p *Page) Type(ctx context.Context, text string, clearFirst bool) error {
 	req := &generated.TypeRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Text: text,
 	}
 	if clearFirst {
@@ -324,7 +324,7 @@ func (p *Page) Type(ctx context.Context, text string, clearFirst bool) error {
 //	_ = page.ReleaseKey(ctx, "a", "KeyA", 2, 0)
 func (p *Page) PressKey(ctx context.Context, key, code string, modifiers, location int32) error {
 	resp, err := p.client.PressKey(ctx, &generated.PressKeyRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Key:       key,
 		Code:      strPtr(code),
 		Modifiers: intPtr(modifiers),
@@ -349,7 +349,7 @@ func (p *Page) PressKey(ctx context.Context, key, code string, modifiers, locati
 //	_ = page.ReleaseKey(ctx, "Shift", "ShiftLeft", 0, 1)
 func (p *Page) ReleaseKey(ctx context.Context, key, code string, modifiers, location int32) error {
 	resp, err := p.client.ReleaseKey(ctx, &generated.ReleaseKeyRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 		Key:       key,
 		Code:      strPtr(code),
 		Modifiers: intPtr(modifiers),
@@ -382,7 +382,7 @@ func (p *Page) ReleaseKey(ctx context.Context, key, code string, modifiers, loca
 //	fmt.Println("user selected:", sel)
 func (p *Page) GetSelection(ctx context.Context) (string, error) {
 	resp, err := p.client.GetSelection(ctx, &generated.GetSelectionRequest{
-		SessionId: p.sessionId, PageId: p.id, ApiKey: p.apiKey,
+		SessionId: p.sessionId, PageId: p.id, SessionToken: p.sessionToken,
 	})
 	if err != nil {
 		return "", err

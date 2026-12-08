@@ -9,8 +9,8 @@
 //
 //	ctx := context.Background()
 //
-//	cfg := browserscale.NewBrowserConfig("YOUR_API_KEY", 300, "", 0, "", "")
-//	browser, err := browserscale.RentBrowser(ctx, cfg)
+//	client := browserscale.NewClient("YOUR_API_KEY")
+//	browser, err := client.Rent(ctx, browserscale.RentOptions{})
 //	if err != nil {
 //		log.Fatal(err)
 //	}

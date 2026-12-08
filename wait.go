@@ -328,11 +328,11 @@ func (p *Page) Wait(ctx context.Context, args ...WaitArg) (*WaitResult, error) {
 	}
 
 	req := &generated.WaitForAnyParams{
-		SessionId:  p.sessionId,
-		PageId:     p.id,
-		ApiKey:     p.apiKey,
-		Conditions: pbConds,
-		Timeout:    floatPtrIfNonZero(wc.timeout),
+		SessionId:    p.sessionId,
+		PageId:       p.id,
+		SessionToken: p.sessionToken,
+		Conditions:   pbConds,
+		Timeout:      floatPtrIfNonZero(wc.timeout),
 	}
 
 	resp, err := p.client.WaitForAny(ctx, req)

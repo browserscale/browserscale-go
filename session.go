@@ -2,6 +2,7 @@ package browserscale
 
 import (
 	"context"
+	"errors"
 	"strings"
 
 	"github.com/browserscale/browserscale-go/generated"
@@ -18,103 +19,25 @@ import (
 // everything that acts on a document is on [Page], which
 // [CloudBrowser.FocusedPage] returns.
 type CloudBrowser struct {
-	apiKey         string
+	// sessionToken is what every call on the session is made with. It
+	// drives this one session and nothing else of the account.
+	sessionToken string
+	// apiKey is the account's key, which the session is stopped with on
+	// the rent API. Empty on a handle of [ConnectSession], which holds the
+	// token alone.
+	apiKey string
+	// api is the rent API the session was rented from, which is where it
+	// is stopped.
+	api            rentAPI
 	sessionId      string
 	grpcUrl        string
 	countryCode    string
 	timezone       string
 	acceptLanguage string
-	fingerprint    string
+	identity       Identity
 
 	client generated.BrowserClient
 	conn   interface{ Close() error }
-}
-
-// RentBrowser rents a new browser session and returns a connected handle.
-//
-// Calls the browserscale rent endpoint with the supplied [BrowserConfig], opens a
-// gRPC connection to the assigned session host, and returns a ready-to-use
-// [CloudBrowser]. On any failure the partially-rented session is best-effort
-// released.
-//
-// @param config - rental parameters built with [NewBrowserConfig]
-//
-// @returns *CloudBrowser ready to drive the rented session; call
-//
-//	[CloudBrowser.Close] or [CloudBrowser.StopBrowser] when done
-//
-// Reports a plain error when the rent API rejects the request or the connection
-// cannot be established. These are session-lifecycle failures rather than browser
-// outcomes, so they carry no code.
-//
-// @example
-//
-//	cfg := browserscale.NewBrowserConfig("sk_…", 600, "", 0, "", "")
-//	browser, err := browserscale.RentBrowser(ctx, cfg)
-//	if err != nil {
-//	    log.Fatal(err)
-//	}
-//	defer browser.Close()
-func RentBrowser(ctx context.Context, config *BrowserConfig) (*CloudBrowser, error) {
-	rentResp, err := callRentApi(config)
-	if err != nil {
-		return nil, err
-	}
-
-	c := &CloudBrowser{
-		apiKey:         config.apiKey,
-		sessionId:      rentResp.SessionId,
-		grpcUrl:        rentResp.GrpcUrl,
-		countryCode:    rentResp.CountryCode,
-		timezone:       rentResp.Timezone,
-		acceptLanguage: rentResp.AcceptLanguage,
-		fingerprint:    rentResp.Fingerprint,
-	}
-	if err := c.connect(); err != nil {
-		_, _ = callStopBrowserApi(config.apiKey, rentResp.SessionId)
-		return nil, err
-	}
-	return c, nil
-}
-
-// ConnectSession attaches to an already-running session via gRPC.
-//
-// Use this when you have a session id and gRPC URL from a previous
-// [RentBrowser] (for example stored across process restarts). Unlike
-// RentBrowser this does not call the rent API — the session must already
-// exist server-side.
-//
-// @param grpcUrl - the session's gRPC endpoint as returned by [CloudBrowser.GrpcUrl]
-//
-//	or [ListBrowsers]; grpcs:// is TLS, grpc:// plaintext
-//
-// @param apiKey - API key authorizing access to the session
-// @param sessionId - id of the existing session to attach to
-//
-// @returns *CloudBrowser attached to the existing session; the returned
-//
-//	handle owns no rental, so calling Close only closes the gRPC connection
-//
-// Reports a plain error when the connection cannot be opened. That is a
-// lifecycle failure rather than a browser outcome, so it carries no code.
-//
-// @example
-//
-//	browser, err := browserscale.ConnectSession(ctx, grpcUrl, apiKey, sessionId)
-//	if err != nil {
-//	    log.Fatal(err)
-//	}
-//	defer browser.Close()
-func ConnectSession(ctx context.Context, grpcUrl string, apiKey string, sessionId string) (*CloudBrowser, error) {
-	c := &CloudBrowser{
-		apiKey:    apiKey,
-		sessionId: sessionId,
-		grpcUrl:   grpcUrl,
-	}
-	if err := c.connect(); err != nil {
-		return nil, err
-	}
-	return c, nil
 }
 
 // StopBrowser releases the session and closes the gRPC connection.
@@ -129,7 +52,9 @@ func ConnectSession(ctx context.Context, grpcUrl string, apiKey string, sessionI
 //	stopping. Nil when the server could not report it.
 //
 // Reports a plain error when the stop API or the connection close fails. The
-// session is released either way; retrying a stop is safe.
+// session is released either way; retrying a stop is safe. On a handle of
+// [ConnectSession] it reports [ErrCannotStop] and leaves the handle as it
+// is: a session token drives its session but does not end it.
 //
 // @see [CloudBrowser.Close] - same operation with a background context, for defer
 //
@@ -144,7 +69,10 @@ func ConnectSession(ctx context.Context, grpcUrl string, apiKey string, sessionI
 //	        usage.WallTime, usage.CpuTime, usage.PeakMemory>>20)
 //	}
 func (c *CloudBrowser) StopBrowser(ctx context.Context) (*SessionUsage, error) {
-	usage, stopErr := callStopBrowserApi(c.apiKey, c.sessionId)
+	if c.apiKey == "" {
+		return nil, ErrCannotStop
+	}
+	usage, stopErr := c.api.stop(ctx, c.apiKey, c.sessionId)
 	closeErr := c.conn.Close()
 	if stopErr != nil {
 		return nil, stopErr
@@ -159,21 +87,79 @@ func (c *CloudBrowser) StopBrowser(ctx context.Context) (*SessionUsage, error) {
 // Reports a plain error when the stop API or the connection close fails. The
 // session is released either way; retrying a stop is safe.
 //
+// On a handle of [ConnectSession], which cannot end the session, Close
+// detaches instead, like [CloudBrowser.CloseConn]: the session keeps running
+// until whoever rented it stops it.
+//
 // @example
 //
-//	browser, err := browserscale.RentBrowser(ctx, cfg)
+//	browser, err := client.Rent(ctx, browserscale.RentOptions{})
 //	if err != nil { log.Fatal(err) }
 //	defer browser.Close()
 func (c *CloudBrowser) Close() error {
+	if c.apiKey == "" {
+		return c.conn.Close()
+	}
 	_, err := c.StopBrowser(context.Background())
 	return err
+}
+
+// ErrCannotStop is what [CloudBrowser.StopBrowser] reports on a handle of
+// [ConnectSession]: a session token drives its session but does not end it.
+// The account that rented the session ends it, with [Client.Stop] or the
+// handle of its rent.
+var ErrCannotStop = errors.New("browserscale: a session token cannot stop its session; the account's API key does (Client.Stop)")
+
+// ConnectSession attaches to a running session with a session token alone,
+// without the API key of the account that rented it.
+//
+// This is the side a session is handed to. Whoever rented it passes on three
+// values - [CloudBrowser.GrpcUrl], [CloudBrowser.SessionId] and a token,
+// [CloudBrowser.SessionToken] or a further one from [Client.SessionToken] -
+// and the receiver drives the session with them. The token opens that one
+// session and nothing else of the account: it cannot rent, list, or stop.
+//
+// Nothing is sent yet; a token the session does not hold shows in the first
+// call, as an error with INVALID_SESSION_TOKEN. The handle knows only what
+// it was given, so [CloudBrowser.Identity], [CloudBrowser.CountryCode] and
+// [CloudBrowser.Timezone] are empty on it.
+//
+// @param grpcURL - the session's gRPC endpoint, [CloudBrowser.GrpcUrl] of the handle that rented it
+// @param sessionID - [CloudBrowser.SessionId] of the session
+// @param sessionToken - a token of that session
+//
+// @returns *CloudBrowser attached to the session; its [CloudBrowser.Close] detaches and leaves the session running
+//
+// Reports a plain error when a value is missing or the connection cannot be
+// opened.
+//
+// @example
+//
+//	// The renting side, which holds the API key:
+//	grpcURL, id, token := browser.GrpcUrl(), browser.SessionId(), browser.SessionToken()
+//
+//	// The driving side, which gets only these three:
+//	browser, err := browserscale.ConnectSession(grpcURL, id, token)
+//	if err != nil {
+//	    log.Fatal(err)
+//	}
+//	defer browser.Close() // detaches; the session keeps running
+func ConnectSession(grpcURL, sessionID, sessionToken string) (*CloudBrowser, error) {
+	if grpcURL == "" || sessionID == "" || sessionToken == "" {
+		return nil, errors.New("browserscale: ConnectSession takes the session's gRPC URL, its id and a session token")
+	}
+	b := &CloudBrowser{sessionToken: sessionToken, sessionId: sessionID, grpcUrl: grpcURL}
+	if err := b.connect(); err != nil {
+		return nil, err
+	}
+	return b, nil
 }
 
 // CloseConn closes only the gRPC connection, leaving the server-side session
 // running.
 //
 // Use this to detach without releasing the rental — the common case when you
-// attached with [ConnectSession] to act on a session owned elsewhere, or when a
+// attached with [Client.Connect] to act on a session owned elsewhere, or when a
 // short-lived handle should not outlive its work but the session must. Contrast
 // with [CloudBrowser.Close] / [CloudBrowser.StopBrowser], which also release the
 // rental via the stop endpoint.
@@ -183,134 +169,11 @@ func (c *CloudBrowser) Close() error {
 //
 // @example
 //
-//	browser, err := browserscale.ConnectSession(ctx, grpcUrl, apiKey, sessionId)
+//	browser, err := client.Connect(ctx, sessionID)
 //	if err != nil { log.Fatal(err) }
 //	defer browser.CloseConn() // detach; the session keeps running
 func (c *CloudBrowser) CloseConn() error {
 	return c.conn.Close()
-}
-
-// StopBrowser releases a session without needing a [CloudBrowser] handle.
-//
-// Useful when a session id was persisted across processes and the rental
-// outlived the original handle. Only calls the rent stop endpoint; there
-// is no gRPC connection to close in this form.
-//
-// @param apiKey - API key the session was rented with
-// @param sessionId - id of the session to release
-//
-// @returns *SessionUsage what the session consumed over its whole life; nil
-//
-//	when the server could not report it
-//
-// Reports a plain error when the stop API rejects the request. Stopping a session
-// that is already gone is a no-op rather than a failure.
-//
-// @example
-//
-//	usage, err := browserscale.StopBrowser(context.Background(), apiKey, sessionId)
-func StopBrowser(ctx context.Context, apiKey string, sessionId string) (*SessionUsage, error) {
-	return callStopBrowserApi(apiKey, sessionId)
-}
-
-// StopAllBrowsers releases every session an API key holds.
-//
-// The blunt instrument, for cleaning up after a run that leaked sessions — a
-// crashed worker pool, an interrupted test. It ends sessions this process never
-// created, including ones another machine is using, so it is not a way to tidy
-// up "my" sessions in a shared account.
-//
-// Each session's billing stops with it, as with [StopBrowser].
-//
-// @param apiKey - API key whose sessions to release
-//
-// @returns int how many sessions were stopped
-//
-// Reports a plain error when the stop API rejects the request - read the returned
-// count to learn how many sessions were actually stopped.
-//
-// @example
-//
-//	stopped, err := browserscale.StopAllBrowsers(ctx, apiKey)
-func StopAllBrowsers(ctx context.Context, apiKey string) (int, error) {
-	return callStopAllApi(apiKey)
-}
-
-// BrowserInfo describes one running session as [ListBrowsers] reports it.
-type BrowserInfo struct {
-	SessionId string `json:"sessionId"`
-	// GrpcUrl is the endpoint this session is driven from — the same one rent
-	// returned. It is what makes a listed id usable: pass it to
-	// [ConnectSession], or call [BrowserInfo.Connect].
-	GrpcUrl string `json:"grpcUrl"`
-	// StartTime is unix seconds.
-	StartTime int64 `json:"startTime"`
-	// RentDuration is the rental length in seconds; 0 means unlimited.
-	RentDuration int `json:"rentDuration"`
-	// RemainingSeconds counts down to the end of the rental, and is nil for an
-	// unlimited one.
-	RemainingSeconds *int   `json:"remainingSeconds"`
-	CountryCode      string `json:"countryCode"`
-	Timezone         string `json:"timezone"`
-	ProxyHost        string `json:"proxyHost"`
-	// PublicIp is the address the session egresses from.
-	PublicIp string `json:"publicIp"`
-	// GpuIndex is the physical card the session renders on, nil on a
-	// software-rendered host.
-	GpuIndex *int `json:"gpuIndex"`
-}
-
-// ListBrowsers reports the sessions an API key currently holds.
-//
-// Use it to recover session ids the process lost — after a restart, or from a
-// different machine entirely. Without it a rental is only reachable through the
-// handle that created it, so a crash between rent and stop leaves a paid session
-// running with nothing able to name it.
-//
-// Only live sessions are listed; a stopped one is gone, not reported as ended.
-//
-// @param apiKey - API key whose sessions to list
-//
-// @returns []BrowserInfo oldest first, empty when the key holds none
-//
-// Reports a plain error when the list API rejects the request. An account with no
-// running sessions is an empty list, not a failure.
-//
-// @example
-//
-//	browsers, err := browserscale.ListBrowsers(ctx, apiKey)
-//	if err != nil {
-//	    log.Fatal(err)
-//	}
-//	for _, b := range browsers {
-//	    fmt.Println(b.SessionId, b.CountryCode)
-//	}
-func ListBrowsers(ctx context.Context, apiKey string) ([]BrowserInfo, error) {
-	return callListSessionsApi(apiKey)
-}
-
-// Connect attaches to this listed session over gRPC.
-//
-// Shorthand for [ConnectSession] with the URL and id already in hand. The
-// returned handle owns no rental, so [CloudBrowser.CloseConn] detaches without
-// ending the session — which is usually what you want for a session you found
-// rather than rented.
-//
-// @param apiKey - API key the session was rented with
-//
-// @returns *CloudBrowser attached to the session
-//
-// Reports a plain error when the connection cannot be opened. That is a
-// lifecycle failure rather than a browser outcome, so it carries no code.
-//
-// @example
-//
-//	browsers, _ := browserscale.ListBrowsers(ctx, apiKey)
-//	browser, err := browsers[0].Connect(ctx, apiKey)
-//	if err != nil { log.Fatal(err) }
-//	defer browser.CloseConn() // detach; the session keeps running
-func (b BrowserInfo) Connect(ctx context.Context, apiKey string) (*CloudBrowser, error) {
-	return ConnectSession(ctx, b.GrpcUrl, apiKey, b.SessionId)
 }
 
 // dialGrpc opens a gRPC client connection, choosing transport security from
@@ -342,26 +205,18 @@ func (c *CloudBrowser) connect() error {
 	return nil
 }
 
-// SetApiEndpoint overrides the HTTP rent/stop endpoint.
-//
-// Defaults to `https://api.browserscale.cloud`. Call this before any
-// [RentBrowser]/[StopBrowser] call if you need to point at a private browserscale
-// deployment.
-//
-// @param endpoint - base URL of the rent/stop service, with no trailing slash
-//
-// @example
-//
-//	browserscale.SetApiEndpoint("https://browserscale.internal.example.com")
-func SetApiEndpoint(endpoint string) { setApiEndpoint(endpoint) }
-
 // --- Getters ---
 
 // SessionId returns the unique server-assigned id for this browser session.
 func (c *CloudBrowser) SessionId() string { return c.sessionId }
 
-// ApiKey returns the API key used to rent this session.
-func (c *CloudBrowser) ApiKey() string { return c.apiKey }
+// SessionToken returns the token this handle drives the session with.
+//
+// Pass it on, with [CloudBrowser.SessionId] and [CloudBrowser.GrpcUrl], to
+// whoever is to drive the session without the account's API key; they attach
+// with [ConnectSession]. It opens this one session, cannot stop it, and ends
+// with it.
+func (c *CloudBrowser) SessionToken() string { return c.sessionToken }
 
 // GrpcUrl returns the gRPC endpoint the session is connected to.
 func (c *CloudBrowser) GrpcUrl() string { return c.grpcUrl }
@@ -378,5 +233,27 @@ func (c *CloudBrowser) Timezone() string { return c.timezone }
 // provisioned with.
 func (c *CloudBrowser) AcceptLanguage() string { return c.acceptLanguage }
 
-// Fingerprint returns the browser fingerprint id in use for this session.
-func (c *CloudBrowser) Fingerprint() string { return c.fingerprint }
+// Identity returns what the session's pages see of its device and of where
+// it is: the cores and memory, the screen, the graphics card, the languages,
+// timezone and keyboard, the user agent.
+//
+// Its Token is the device: given to a later rent as [RentOptions.Identity]
+// it brings back the same cores and memory, the same mouse and keyboard with
+// the same hand on them, and a graphics card of the same model. Keep it with
+// whatever the session logged into, so the account meets the device it knows.
+//
+// The identity is fixed when the session is rented, so this is no call.
+//
+// @returns Identity of the session
+//
+// @example
+//
+//	browser, err := client.Rent(ctx, browserscale.RentOptions{})
+//	if err != nil { log.Fatal(err) }
+//	id := browser.Identity()
+//	fmt.Println(id.Cores, id.MemoryGB, id.GPU, id.Timezone)
+//	saveForAccount(id.Token)
+//
+//	// later, the same device again
+//	browser, err = client.Rent(ctx, browserscale.RentOptions{Identity: savedToken})
+func (c *CloudBrowser) Identity() Identity { return c.identity }

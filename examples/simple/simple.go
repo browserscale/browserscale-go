@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/browserscale/browserscale-go"
 )
@@ -18,15 +19,23 @@ const (
 func main() {
 	ctx := context.Background()
 
-	config := browserscale.NewBrowserConfig(apiKey, 60, proxyHost, proxyPort, proxyUsername, proxyPassword)
-	browser, err := browserscale.RentBrowser(ctx, config)
+	client := browserscale.NewClient(apiKey)
+	browser, err := client.Rent(ctx, browserscale.RentOptions{
+		Duration: time.Minute,
+		Proxy:    browserscale.Proxy{Host: proxyHost, Port: proxyPort, Username: proxyUsername, Password: proxyPassword},
+	})
 	if err != nil {
 		fmt.Println("rent:", err)
 		return
 	}
 	defer browser.Close()
 
+	// The device the session is to a page. Its Token, given to a later rent
+	// as RentOptions.Identity, is the same device again.
+	id := browser.Identity()
 	fmt.Println("session:", browser.SessionId())
+	fmt.Printf("device: %d cores, %d GB, %dx%d, %s, identity %s\n",
+		id.Cores, id.MemoryGB, id.ScreenWidth, id.ScreenHeight, id.Locale, id.Token)
 
 	page, err := browser.CreatePage(ctx)
 	if err != nil {

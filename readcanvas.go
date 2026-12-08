@@ -88,7 +88,7 @@ func (p *Page) readCanvasWith(ctx context.Context, target *Locator, o ReadCanvas
 	req := &generated.ReadCanvasRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),

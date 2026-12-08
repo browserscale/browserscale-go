@@ -45,7 +45,7 @@ func (p *Page) MoveTo(ctx context.Context, target *Locator) (*ElementResult, err
 	resp, err := p.client.MoveTo(ctx, &generated.MoveToRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),

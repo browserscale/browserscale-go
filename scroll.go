@@ -46,7 +46,7 @@ func (p *Page) ScrollTo(ctx context.Context, target *Locator) (*ElementResult, e
 	resp, err := p.client.ScrollTo(ctx, &generated.ScrollToRequest{
 		SessionId:    p.sessionId,
 		PageId:       p.id,
-		ApiKey:       p.apiKey,
+		SessionToken: p.sessionToken,
 		Ref:          strPtr(target.ref),
 		Selector:     strPtr(target.selector),
 		JsExpression: strPtr(target.jsExpression),
